@@ -257,6 +257,12 @@
   .tag.free{color:var(--free);border-color:var(--freebd);background:var(--freebg)}
   .tag.mix{color:var(--mix);border-color:var(--mixbd);background:var(--mixbg)}
   .tag.pay{color:var(--pay);border-color:var(--paybd);background:var(--paybg)}
+  .tag.bad{color:#ff9b9b;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.14)}
+  .tag.warn{color:#e8c67a;border-color:rgba(234,179,8,.35);background:rgba(234,179,8,.10)}
+  :root[data-theme="light"] .tag.bad{color:#a51515;border-color:rgba(198,40,40,.35);background:rgba(198,40,40,.08)}
+  :root[data-theme="light"] .tag.warn{color:#7a5300;border-color:rgba(146,100,0,.30);background:rgba(146,100,0,.08)}
+  .card.down{border-color:rgba(239,68,68,.35)}
+  .card.down .go{opacity:.85}
   .go{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
     margin-top:10px;padding:11px 14px;border-radius:12px;text-decoration:none;
@@ -352,7 +358,7 @@
       <div class="stat"><b id="statTools">48</b><span data-i18n="stat1">أداة</span></div>
       <div class="stat"><b id="statCats">12</b><span data-i18n="stat2">قسم</span></div>
       <div class="stat"><b id="statFree">0</b><span data-i18n="stat3">كلها مجانية</span></div>
-      <div class="stat"><b data-i18n="stat4v">2026</b><span data-i18n="stat4">آخر تحقق من الروابط</span></div>
+      <div class="stat"><b id="statCheck" data-i18n="stat4v">2026</b><span data-i18n="stat4">آخر تحقق من الروابط</span></div>
     </div>
   </div>
 </header>
@@ -385,7 +391,7 @@
       <p data-i18n="footBody">إحنا مش بنستضيف الملفات ولا بنحتفظ بها. أي ملف بترفعه بيروح على سيرفرات الأداة نفسها حسب سياستها في الخصوصية، فاقرا سياسة كل موقع قبل ما ترفع ملفات حساسة.</p>
     </div>
     <div>
-      <p><span class="dot"></span><span data-i18n="footCheck">اتأكدنا من عمل كل أداة وكل رابط بتاريخ 10 ديسمبر 2026.</span></p>
+      <p><span class="dot"></span><span id="footCheck" data-i18n="footCheck">اتأكدنا من عمل كل أداة وكل رابط بتاريخ 10 ديسمبر 2026.</span></p>
       <p data-i18n="footLimits">حدود النسخ المجانية بتتغير من وقت للتاني، والكلمة الأخيرة دايمًا لصفحة الأداة.</p>
     </div>
   </div>
@@ -908,6 +914,12 @@
       footCheck:"اتأكدنا من عمل كل أداة وكل رابط بتاريخ 10 ديسمبر 2026.",
       footLimits:"حدود النسخ المجانية بتتغير من وقت للتاني، والكلمة الأخيرة دايمًا لصفحة الأداة.",
       note:"ملاحظة",
+      stDown:"الرابط مش شغال",
+      stUnverified:"مش قادرين نتأكد",
+      stChecking:"بنتأكد من الروابط…",
+      stUnavailable:"الفحص التلقائي مش متاح دلوقتي",
+      stStale:function(d){return "آخر فحص كان من "+d+" يوم، الفحص التلقائي ممكن يكون واقف.";},
+      stSummary:function(up,total,down,unv,d){return "آخر فحص تلقائي "+d+": "+up+" رابط شغال من "+total+(down?", "+down+" مش شغال":"")+(unv?", "+unv+" مش قادرين نتأكد منهم":"")+".";},
       toLight:"الوضع الفاتح", toDark:"الوضع الغامق", themeTitle:"تبديل الوضع"
     },
     en:{
@@ -925,6 +937,12 @@
       footCheck:"Every tool and link was checked on 10 December 2026.",
       footLimits:"Free-tier limits change often. The tool's own page is always the final word.",
       note:"Note",
+      stDown:"Link is down",
+      stUnverified:"Couldn't verify",
+      stChecking:"Checking the links…",
+      stUnavailable:"Automatic link check unavailable",
+      stStale:function(d){return "Last check was "+d+" days ago, so the automatic check may have stopped.";},
+      stSummary:function(up,total,down,unv,d){return "Last automatic check "+d+": "+up+" of "+total+" links working"+(down?", "+down+" down":"")+(unv?", "+unv+" couldn't be verified":"")+".";},
       toLight:"Light mode", toDark:"Dark mode", themeTitle:"Switch theme"
     }
   };
@@ -933,6 +951,7 @@
       q=document.getElementById("q"), countEl=document.getElementById("count"),
       activeEl=document.getElementById("activeLabel");
   var lang="ar", active="all";
+  var STATUS=null, STATUS_ERR=null;
 
   try{ var saved=localStorage.getItem("toolbox-lang"); if(saved==="en"||saved==="ar") lang=saved; }catch(e){}
 
@@ -942,6 +961,59 @@
     var cls = t.p==="free" ? "free" : (t.p==="paid" ? "pay" : "mix");
     return '<span class="tag '+cls+'">'+I18N[lang][k]+'</span>';
   }
+  function statusTag(url){
+    var st=STATUS && STATUS.results ? STATUS.results[url] : null;
+    if(!st) return "";
+    if(st.s==="dead") return '<span class="tag bad">'+I18N[lang].stDown+'</span>';
+    if(st.s==="blocked"||st.s==="timeout"||st.s==="unreachable"||st.s==="redirect")
+      return '<span class="tag warn" title="'+esc(st.note||"")+'">'+I18N[lang].stUnverified+'</span>';
+    return "";
+  }
+  function fmtDate(iso){
+    try{
+      var d=new Date(iso);
+      var loc = lang==="ar" ? "ar-EG-u-nu-latn" : "en-GB";
+      return new Intl.DateTimeFormat(loc,{day:"numeric",month:"short",year:"numeric"}).format(d);
+    }catch(e){ return iso.slice(0,10); }
+  }
+  function applyStatus(){
+    var statEl=document.getElementById("statCheck"), footEl=document.getElementById("footCheck");
+    if(STATUS && STATUS.checkedAt){
+      statEl.textContent=fmtDate(STATUS.checkedAt);
+      statEl.removeAttribute("data-i18n");
+      footEl.textContent=I18N[lang].stSummary(STATUS.up,STATUS.total,STATUS.down,STATUS.unverified,fmtDate(STATUS.checkedAt));
+      footEl.removeAttribute("data-i18n");
+      var ageDays=(Date.now()-new Date(STATUS.checkedAt).getTime())/86400000;
+      if(ageDays>2){
+        footEl.textContent += " " + I18N[lang].stStale(Math.round(ageDays));
+      }
+    } else {
+      footEl.textContent=I18N[lang].stUnavailable;
+      footEl.removeAttribute("data-i18n");
+      statEl.removeAttribute("data-i18n");
+      statEl.textContent=I18N[lang].stat4v;
+    }
+  }
+  var STATUS_SOURCES=[
+    "https://raw.githubusercontent.com/Mohamed-Elbana456/toolbox-directory/main/status.json",
+    "status.json"
+  ];
+  function loadStatus(){
+    var i=0;
+    function next(){
+      if(i>=STATUS_SOURCES.length){ STATUS_ERR="unavailable"; applyStatus(); render(); return; }
+      var url=STATUS_SOURCES[i++];
+      fetch(url,{cache:"no-store"}).then(function(r){
+        if(!r.ok) throw new Error("HTTP "+r.status);
+        return r.json();
+      }).then(function(j){
+        if(!j || !j.results) throw new Error("bad status file");
+        STATUS=j; applyStatus(); render();
+      }).catch(function(){ next(); });
+    }
+    next();
+  }
+
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function ix(){ return lang==="ar"?0:1; }
 
@@ -967,7 +1039,8 @@
 
     grid.innerHTML=list.map(function(t,k){
       var c=cat(t.c);
-      return '<article class="card" style="animation-delay:'+Math.min(k*18,260)+'ms">'+
+      var st=STATUS && STATUS.results ? STATUS.results[t.u] : null;
+      return '<article class="card'+(st&&st.s==="dead"?" down":"")+'" style="animation-delay:'+Math.min(k*18,260)+'ms">'+
         '<div class="head">'+
           '<span class="tile" style="background:linear-gradient(135deg,'+c.color+', '+c.color+'aa)">'+
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+ICONS[t.c]+'</svg>'+
@@ -979,6 +1052,7 @@
         '</div>'+
         '<p>'+esc(t.d[i])+'</p>'+
         '<div class="meta">'+
+          statusTag(t.u)+
           priceTag(t)+
           '<span class="tag">'+esc(t.l[i])+'</span>'+
         '</div>'+
@@ -1013,6 +1087,7 @@
     document.getElementById("langAr").setAttribute("aria-pressed", lang==="ar");
     document.getElementById("langEn").setAttribute("aria-pressed", lang==="en");
     applyTheme(root.getAttribute("data-theme")==="light" ? "light" : "dark");
+    applyStatus();
     buildChips();
     render();
   }
@@ -1048,6 +1123,7 @@
   document.getElementById("statCats").textContent=CATS.filter(function(c){return T.some(function(t){return t.c===c.id;});}).length;
   document.getElementById("statFree").textContent=T.filter(function(t){return t.p==="free";}).length;
   applyLang();
+  loadStatus();
 })();
 </script>
 </body>
