@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-12-10T13:37:05.959Z",
+  "checkedAt": "2026-12-10T13:42:33.675Z",
   "total": 107,
-  "up": 99,
+  "up": 98,
   "down": 3,
-  "blocked": 5,
+  "blocked": 6,
   "timeout": 0,
   "unreachable": 0,
   "redirect": 0,
-  "unverified": 5,
-  "durationMs": 22800,
+  "unverified": 6,
+  "durationMs": 22691,
   "results": {
     "https://www.adobe.com/express/feature/image/remove-background": {
       "s": "ok",
@@ -161,8 +161,8 @@
       "s": "blocked",
       "code": 403,
       "note": "bot check (403)",
-      "hops": 0,
-      "final": null
+      "hops": 1,
+      "final": "https://claude.ai/login"
     },
     "https://gemini.google.com/": {
       "s": "ok",
@@ -270,9 +270,9 @@
       "final": null
     },
     "https://codepen.io/": {
-      "s": "ok",
-      "code": 200,
-      "note": "",
+      "s": "blocked",
+      "code": 403,
+      "note": "bot check (403)",
       "hops": 0,
       "final": null
     },
@@ -494,9 +494,9 @@
       "final": null
     },
     "https://www.canva.com/create/youtube-thumbnails/": {
-      "s": "ok",
-      "code": 200,
-      "note": "",
+      "s": "blocked",
+      "code": 403,
+      "note": "bot check (403)",
       "hops": 0,
       "final": null
     },
@@ -578,9 +578,9 @@
       "final": null
     },
     "https://pixabay.com/": {
-      "s": "blocked",
-      "code": 403,
-      "note": "bot check (403)",
+      "s": "ok",
+      "code": 200,
+      "note": "",
       "hops": 0,
       "final": null
     },
