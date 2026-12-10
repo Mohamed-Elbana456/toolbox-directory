@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-12-10T13:30:11.729Z",
+  "checkedAt": "2026-12-10T13:37:05.959Z",
   "total": 107,
-  "up": 98,
-  "down": 0,
+  "up": 99,
+  "down": 3,
   "blocked": 5,
-  "timeout": 1,
-  "unreachable": 3,
+  "timeout": 0,
+  "unreachable": 0,
   "redirect": 0,
-  "unverified": 9,
-  "durationMs": 13810,
+  "unverified": 5,
+  "durationMs": 22800,
   "results": {
     "https://www.adobe.com/express/feature/image/remove-background": {
       "s": "ok",
@@ -161,8 +161,8 @@
       "s": "blocked",
       "code": 403,
       "note": "bot check (403)",
-      "hops": 1,
-      "final": "https://claude.ai/login"
+      "hops": 0,
+      "final": null
     },
     "https://gemini.google.com/": {
       "s": "ok",
@@ -270,9 +270,9 @@
       "final": null
     },
     "https://codepen.io/": {
-      "s": "blocked",
-      "code": 403,
-      "note": "bot check (403)",
+      "s": "ok",
+      "code": 200,
+      "note": "",
       "hops": 0,
       "final": null
     },
@@ -578,9 +578,9 @@
       "final": null
     },
     "https://pixabay.com/": {
-      "s": "ok",
-      "code": 200,
-      "note": "",
+      "s": "blocked",
+      "code": 403,
+      "note": "bot check (403)",
       "hops": 0,
       "final": null
     },
@@ -613,9 +613,9 @@
       "final": "https://snaptik.app/ar3"
     },
     "https://snapsave.app/": {
-      "s": "timeout",
-      "code": null,
-      "note": "no answer in 12s",
+      "s": "ok",
+      "code": 200,
+      "note": "",
       "hops": 0,
       "final": null
     },
@@ -634,9 +634,9 @@
       "final": "https://yt5s.io/en2/home"
     },
     "https://snapinsta.app/": {
-      "s": "unreachable",
+      "s": "dead",
       "code": null,
-      "note": "ENOTFOUND",
+      "note": "DNS does not resolve (retried)",
       "hops": 0,
       "final": null
     },
@@ -673,7 +673,7 @@
       "code": 200,
       "note": "redirected 1x",
       "hops": 1,
-      "final": "https://acrobat.adobe.com/tools/jpg-to-pdf?sdid=K42KVPJ7&mv=search&mv2=paidsearch&ef_id=ec18787cc46b12f3429613665bbebffd:G:s&s_kwcid=AL!3085!10!79233766778420!!!!79234175196292!!506225809!1267738579394119&msclkid=ec18787cc46b12f3429613665bbebffd"
+      "final": "https://acrobat.adobe.com/tools/jpg-to-pdf"
     },
     "https://www.ilovepdf.com/pdf_to_jpg": {
       "s": "ok",
@@ -704,16 +704,16 @@
       "final": null
     },
     "https://passwordsgenerator.net/": {
-      "s": "unreachable",
+      "s": "dead",
       "code": null,
-      "note": "ENOTFOUND",
+      "note": "DNS does not resolve (retried)",
       "hops": 0,
       "final": null
     },
     "https://www.passwordmonster.com/": {
-      "s": "unreachable",
+      "s": "dead",
       "code": null,
-      "note": "ERR_HTTP2_STREAM_ERROR",
+      "note": "HTTP/2 stream error (retried)",
       "hops": 0,
       "final": null
     },
