@@ -1,0 +1,763 @@
+{
+  "checkedAt": "2026-12-10T13:30:11.729Z",
+  "total": 107,
+  "up": 98,
+  "down": 0,
+  "blocked": 5,
+  "timeout": 1,
+  "unreachable": 3,
+  "redirect": 0,
+  "unverified": 9,
+  "durationMs": 13810,
+  "results": {
+    "https://www.adobe.com/express/feature/image/remove-background": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 2x",
+      "hops": 2,
+      "final": "https://www.adobe.com/products/firefly/features/remove-background.html"
+    },
+    "https://www.photoroom.com/tools/background-remover": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://clipdrop.co/remove-background": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://pixlr.com/remove-background/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://tinypng.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://squoosh.app/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://imagecompressor.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.iloveimg.com/compress-image": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://handbrake.fr/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://clideo.com/compress-video": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.freeconvert.com/video-compressor": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.veed.io/tools/video-compressor": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://cloudconvert.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://convertio.co/": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 1x",
+      "hops": 1,
+      "final": "https://convertio.co/ar/"
+    },
+    "https://www.zamzar.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.online-convert.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.ilovepdf.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://smallpdf.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://tools.pdf24.org/en/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.sejda.com/pdf-editor": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://chatgpt.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://claude.ai/": {
+      "s": "blocked",
+      "code": 403,
+      "note": "bot check (403)",
+      "hops": 1,
+      "final": "https://claude.ai/login"
+    },
+    "https://gemini.google.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.perplexity.ai/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://upscayl.org/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://bigjpg.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://letsenhance.io/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.waifu2x.net/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.audacityteam.org/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://elevenlabs.io/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://vocalremover.org/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://quillbot.com/": {
+      "s": "blocked",
+      "code": 403,
+      "note": "bot check (403)",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.deepl.com/translator": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 1x",
+      "hops": 1,
+      "final": "https://www.deepl.com/ar/translator"
+    },
+    "https://www.grammarly.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://hemingwayapp.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://regex101.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://jsonformatter.org/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://codepen.io/": {
+      "s": "blocked",
+      "code": 403,
+      "note": "bot check (403)",
+      "hops": 0,
+      "final": null
+    },
+    "https://caniuse.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://excalidraw.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://proton.me/mail": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://bitwarden.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://haveibeenpwned.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://signal.org/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://search.google.com/search-console/about": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://ahrefs.com/free-seo-tools": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://neilpatel.com/ubersuggest/": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 1x",
+      "hops": 1,
+      "final": "https://ubersuggest.com/en"
+    },
+    "https://trends.google.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 1x",
+      "hops": 1,
+      "final": "https://trends.google.com/trends/"
+    },
+    "https://www.capcut.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://clipchamp.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 1x",
+      "hops": 1,
+      "final": "https://clipchamp.com/en/"
+    },
+    "https://www.blackmagicdesign.com/products/davinciresolve": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://shotcut.org/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.kapwing.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.photopea.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://pixlr.com/editor/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.gimp.org/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://krita.org/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.figma.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.fotor.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.bandlab.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://suno.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://ultimatevocalremover.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://freesound.org/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://translate.google.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.nikse.dk/subtitleedit": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://amara.org/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.loom.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://obsproject.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://getsharex.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.canva.com/create/youtube-thumbnails/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://pixelied.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://snappa.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.watermarkremover.io/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.media.io/watermark-remover.html": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 1x",
+      "hops": 1,
+      "final": "https://www.media.io/video-watermark-remover.html"
+    },
+    "https://buffer.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://later.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://metricool.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.pdfescape.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.pdfgear.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://unsplash.com/": {
+      "s": "blocked",
+      "code": 401,
+      "note": "refused automated check (401)",
+      "hops": 1,
+      "final": "https://unsplash.com/.within.website?redir=%2F"
+    },
+    "https://www.pexels.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://pixabay.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://fonts.google.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://mixkit.co/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://ssstik.io/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://snaptik.app/": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 1x",
+      "hops": 1,
+      "final": "https://snaptik.app/ar3"
+    },
+    "https://snapsave.app/": {
+      "s": "timeout",
+      "code": null,
+      "note": "no answer in 12s",
+      "hops": 0,
+      "final": null
+    },
+    "https://x2download.app/": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 1x",
+      "hops": 1,
+      "final": "https://x2download.app/en/home"
+    },
+    "https://yt5s.io/": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 1x",
+      "hops": 1,
+      "final": "https://yt5s.io/en2/home"
+    },
+    "https://snapinsta.app/": {
+      "s": "unreachable",
+      "code": null,
+      "note": "ENOTFOUND",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.4kdownload.com/products/videodownloader": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 1x",
+      "hops": 1,
+      "final": "https://www.4kdownload.com/products/videodownloader-42"
+    },
+    "https://cobalt.tools/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://smallpdf.com/jpg-to-pdf": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://tools.pdf24.org/en/images-to-pdf": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.adobe.com/acrobat/online/jpg-to-pdf.html": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 1x",
+      "hops": 1,
+      "final": "https://acrobat.adobe.com/tools/jpg-to-pdf?sdid=K42KVPJ7&mv=search&mv2=paidsearch&ef_id=ec18787cc46b12f3429613665bbebffd:G:s&s_kwcid=AL!3085!10!79233766778420!!!!79234175196292!!506225809!1267738579394119&msclkid=ec18787cc46b12f3429613665bbebffd"
+    },
+    "https://www.ilovepdf.com/pdf_to_jpg": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://bitwarden.com/password-generator/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.lastpass.com/features/password-generator": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.avast.com/random-password-generator": {
+      "s": "blocked",
+      "code": 403,
+      "note": "refused automated check (403)",
+      "hops": 0,
+      "final": null
+    },
+    "https://passwordsgenerator.net/": {
+      "s": "unreachable",
+      "code": null,
+      "note": "ENOTFOUND",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.passwordmonster.com/": {
+      "s": "unreachable",
+      "code": null,
+      "note": "ERR_HTTP2_STREAM_ERROR",
+      "hops": 0,
+      "final": null
+    },
+    "https://copilot.microsoft.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 1x",
+      "hops": 1,
+      "final": "https://copilot.com/"
+    },
+    "https://www.textfixer.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://wordcounter.net/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.charactercountonline.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://convertcase.net/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    },
+    "https://www.wordtune.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
+      "hops": 0,
+      "final": null
+    }
+  }
+}
