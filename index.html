@@ -1068,7 +1068,7 @@
       statEl.textContent=I18N[lang].stat4v;
     }
   }
-  var VERIFIED={};
+  var VERIFIED={"https://claude.ai/": {"final": "https://claude.ai/login", "note": "اتأكدنا منها في متصفح حقيقي 10 ديسمبر 2026: بتفتح على صفحة الدخول | checked in a real browser 10 Dec 2026: opens on the sign-in page"}, "https://www.perplexity.ai/": {"final": "https://www.perplexity.ai/", "note": "اتأكدنا منها في متصفح حقيقي 10 ديسمبر 2026 | checked in a real browser 10 Dec 2026"}, "https://quillbot.com/": {"final": "https://quillbot.com/", "note": "اتأكدنا منها في متصفح حقيقي 10 ديسمبر 2026 | checked in a real browser 10 Dec 2026"}, "https://www.canva.com/create/youtube-thumbnails/": {"final": "https://www.canva.com/create/youtube-thumbnails/", "note": "اتأكدنا منها في متصفح حقيقي 10 ديسمبر 2026 | checked in a real browser 10 Dec 2026"}, "https://unsplash.com/": {"final": "https://unsplash.com/", "note": "اتأكدنا منها في متصفح حقيقي 10 ديسمبر 2026 | checked in a real browser 10 Dec 2026"}, "https://pixabay.com/": {"final": "https://pixabay.com/", "note": "اتأكدنا منها في متصفح حقيقي 10 ديسمبر 2026 | checked in a real browser 10 Dec 2026"}, "https://www.avast.com/random-password-generator": {"final": "https://www.avast.com/random-password-generator", "note": "اتأكدنا منها في متصفح حقيقي 10 ديسمبر 2026 | checked in a real browser 10 Dec 2026"}};
   function loadVerified(){
     try{
       fetch("https://raw.githubusercontent.com/Mohamed-Elbana456/toolbox-directory/main/verified.json",{cache:"no-store"})
