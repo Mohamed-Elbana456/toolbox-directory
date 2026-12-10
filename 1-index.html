@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صندوق الأدوات — أدوات المونتاج والمحتوى | The Toolbox</title>
+<meta name="description" content="دليل ثنائي اللغة لأدوات أونلاين مختارة: إزالة الخلفية، ضغط الصور والفيديو، تحويل الصيغ، PDF، الذكاء الاصطناعي، الصوت، أدوات المطورين، الخصوصية، SEO.">
+<style>
+  :root{
+    --bg:#06070b;
+    --bg2:#0a0c12;
+    --card:#0e1119;
+    --card2:#12151f;
+    --line:rgba(255,255,255,.08);
+    --line2:rgba(255,255,255,.14);
+    --ink:#eef1f8;
+    --muted:#98a1b6;
+    --dim:#6c7488;
+    --accent:#7c8cff;
+    --accent2:#b06bff;
+    --radius:20px;
+    --ease:cubic-bezier(.2,.7,.3,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(1000px 520px at 88% -12%, rgba(124,140,255,.16), transparent 62%),
+      radial-gradient(900px 460px at 4% -8%, rgba(176,107,255,.13), transparent 60%),
+      radial-gradient(700px 500px at 50% 108%, rgba(18,185,129,.07), transparent 65%);
+    background-attachment:fixed;
+  }
+  ::selection{background:rgba(124,140,255,.35)}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+  a{color:inherit}
+
+  /* ---------- header ---------- */
+  .top{
+    position:sticky;top:0;z-index:40;
+    backdrop-filter:blur(14px) saturate(1.2);
+    background:rgba(6,7,11,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo{
+    width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 6px 18px rgba(124,140,255,.35);
+  }
+  .logo svg{width:18px;height:18px;color:#0b0c12}
+  .brand b{font-size:15.5px;letter-spacing:-.2px}
+  .brand span{font-size:11.5px;color:var(--dim);display:block;margin-top:-4px;letter-spacing:.4px}
+  .lang{
+    display:flex;gap:2px;padding:3px;border-radius:999px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);
+  }
+  .lang button{
+    font:inherit;font-size:13px;font-weight:700;letter-spacing:.3px;
+    padding:6px 14px;border:0;border-radius:999px;background:transparent;color:var(--muted);
+    cursor:pointer;transition:box-shadow .18s var(--ease),background-color .18s var(--ease);
+  }
+  .lang button:hover{color:var(--ink)}
+  .lang button[aria-pressed="true"]{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0c12;
+    box-shadow:0 4px 14px rgba(124,140,255,.35);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(38px,7vw,76px) 0 clamp(24px,4vw,40px)}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:600;color:#c9d0ff;
+    border:1px solid rgba(124,140,255,.28);background:rgba(124,140,255,.09);
+    padding:6px 13px;border-radius:999px;
+  }
+  .badge i{width:6px;height:6px;border-radius:50%;background:#5ee2a0;box-shadow:0 0 0 4px rgba(94,226,160,.15)}
+  h1{
+    font-size:clamp(30px,6.4vw,58px);line-height:1.18;letter-spacing:-.8px;
+    margin:18px 0 12px;font-weight:800;max-width:20ch;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(120deg,var(--accent),var(--accent2) 70%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{color:var(--muted);font-size:clamp(15px,1.6vw,17.5px);max-width:64ch;margin:0}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .stat{
+    border:1px solid var(--line);background:rgba(255,255,255,.03);
+    border-radius:14px;padding:10px 16px;font-size:13px;color:var(--muted);
+  }
+  .stat b{display:block;font-size:19px;color:var(--ink);line-height:1.2;letter-spacing:-.3px}
+
+  /* ---------- controls ---------- */
+  .controls{
+    position:sticky;top:64px;z-index:30;
+    background:rgba(6,7,11,.86);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:14px 0 10px;
+  }
+  .search{position:relative}
+  .search svg{
+    position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);
+    width:18px;height:18px;color:var(--dim);pointer-events:none;
+  }
+  input[type="search"]{
+    width:100%;font:inherit;font-size:15px;color:var(--ink);
+    background:rgba(255,255,255,.04);border:1px solid var(--line);
+    border-radius:15px;padding-block:14px;padding-inline:48px 16px;outline:none;
+    transition:.2s var(--ease);
+  }
+  input[type="search"]::placeholder{color:var(--dim)}
+  input[type="search"]:focus{
+    border-color:rgba(124,140,255,.55);
+    background:rgba(124,140,255,.06);
+    box-shadow:0 0 0 4px rgba(124,140,255,.13);
+  }
+  .chips{
+    display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:600;
+    color:var(--muted);background:rgba(255,255,255,.03);
+    border:1px solid var(--line);border-radius:999px;
+    padding:8px 15px;cursor:pointer;white-space:nowrap;
+    transition:border-color .18s var(--ease),background-color .18s var(--ease),box-shadow .18s var(--ease);
+  }
+  .chip:hover{color:var(--ink);border-color:var(--line2);background:rgba(255,255,255,.06)}
+  .chip[aria-pressed="true"]{
+    color:#0b0c12;border-color:transparent;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    box-shadow:0 6px 18px rgba(124,140,255,.28);
+  }
+  .chip .n{opacity:.6;font-size:12px;margin-inline-start:5px}
+
+  /* ---------- grid ---------- */
+  main{padding:26px 0 10px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;color:var(--dim);font-size:13.5px}
+  .bar b{color:var(--ink)}
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:660px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+  .card{
+    position:relative;display:flex;flex-direction:column;gap:11px;
+    background:linear-gradient(180deg,var(--card),var(--card2));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;overflow:hidden;
+    transition:transform .22s var(--ease),border-color .22s var(--ease),box-shadow .22s var(--ease);
+    animation:rise .5s var(--ease) both;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(420px 160px at 85% -20%, rgba(124,140,255,.13), transparent 70%);
+    opacity:0;transition:opacity .25s var(--ease);
+  }
+  .card:hover{transform:translateY(-3px);border-color:rgba(124,140,255,.32);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .card:hover::after{opacity:1}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){
+    .card{animation:none;transition:none}
+    .card:hover{transform:none}
+    html{scroll-behavior:auto}
+  }
+  .head{display:flex;align-items:center;gap:12px}
+  .tile{
+    width:44px;height:44px;flex:0 0 44px;border-radius:13px;display:grid;place-items:center;
+    color:#080a10;box-shadow:0 8px 20px rgba(0,0,0,.35);
+  }
+  .tile svg{width:22px;height:22px}
+  .title{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.2px;line-height:1.35}
+  .sub{display:block;font-size:12px;color:var(--dim);font-weight:600;margin-top:1px}
+  .card p{margin:0;font-size:14px;color:#b9c1d4;line-height:1.6}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+  .tag{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:8px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.03)}
+  .tag.free{color:#7ee2b0;border-color:rgba(94,226,160,.28);background:rgba(94,226,160,.09)}
+  .tag.mix{color:#f0c674;border-color:rgba(240,198,116,.26);background:rgba(240,198,116,.08)}
+  .tag.pay{color:#9ec5ff;border-color:rgba(158,197,255,.28);background:rgba(158,197,255,.10)}
+  .go{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-top:10px;padding:11px 14px;border-radius:12px;text-decoration:none;
+    font-size:13.5px;font-weight:700;color:var(--ink);
+    background:rgba(255,255,255,.05);border:1px solid var(--line);
+    transition:.18s var(--ease);
+  }
+  .go:hover{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0b0c12;border-color:transparent}
+  .go svg{width:15px;height:15px;opacity:.8}
+  .go:hover svg{opacity:1}
+  .note{
+    display:none;margin:0 0 16px;padding:13px 16px;border-radius:14px;font-size:13.5px;
+    color:#cdd5e8;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.24);
+  }
+  .note b{color:#9ad9ff}
+  .empty{
+    grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--muted);
+    border:1px dashed var(--line2);border-radius:var(--radius);background:rgba(255,255,255,.02);
+  }
+  .empty b{display:block;color:var(--ink);margin-bottom:6px;font-size:16px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0 44px;color:var(--dim);font-size:13px}
+  footer .cols{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+  footer p{margin:0 0 8px;max-width:70ch}
+  footer strong{color:#c9d0e2}
+  .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#5ee2a0;margin-inline-end:7px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h6"/></svg>
+      </span>
+      <span>
+        <b data-i18n="brand">صندوق الأدوات</b>
+        <span data-i18n="brandSub">THE TOOLBOX</span>
+      </span>
+    </a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="langAr" aria-pressed="true">العربية</button>
+      <button type="button" id="langEn" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="badge"><i></i><span data-i18n="badge">كل الروابط متأكدين منها قبل النشر</span></span>
+    <h1><span data-i18n="h1a">كل الأدوات اللي تحتاجها</span> <em data-i18n="h1b">في مكان واحد</em></h1>
+    <p class="lede" data-i18n="lede">48 أداة مختارة بعناية: إزالة خلفية الصور، ضغط الصور والفيديو، تحويل الصيغ، شغل الـPDF، أدوات ذكاء اصطناعي، صوت، نصوص، أدوات مطورين، خصوصية، وSEO. دوّر بالاسم أو اختار القسم، واضغط لتفتح الأداة على موقعها.</p>
+    <div class="stats">
+      <div class="stat"><b id="statTools">48</b><span data-i18n="stat1">أداة</span></div>
+      <div class="stat"><b id="statCats">12</b><span data-i18n="stat2">قسم</span></div>
+      <div class="stat"><b id="statFree">0</b><span data-i18n="stat3">كلها مجانية</span></div>
+      <div class="stat"><b data-i18n="stat4v">2026</b><span data-i18n="stat4">آخر تحقق من الروابط</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" autocomplete="off" data-i18n-ph="searchPh" aria-label="Search tools">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="bar">
+      <span id="count"></span>
+      <span id="activeLabel"></span>
+    </div>
+    <div class="note" id="note" style="display:none"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <p><strong data-i18n="footTitle">الروابط بتفتح مواقع خارجية.</strong></p>
+      <p data-i18n="footBody">إحنا مش بنستضيف الملفات ولا بنحتفظ بها. أي ملف بترفعه بيروح على سيرفرات الأداة نفسها حسب سياستها في الخصوصية، فاقرا سياسة كل موقع قبل ما ترفع ملفات حساسة.</p>
+    </div>
+    <div>
+      <p><span class="dot"></span><span data-i18n="footCheck">اتأكدنا من عمل كل أداة وكل رابط بتاريخ 10 ديسمبر 2026.</span></p>
+      <p data-i18n="footLimits">حدود النسخ المجانية بتتغير من وقت للتاني، والكلمة الأخيرة دايمًا لصفحة الأداة.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var CATS = [
+    {id:"vid",     ar:"مونتاج الفيديو",          en:"Video Editing",       color:"#f97316"},
+    {id:"edit",    ar:"تحرير الصور",             en:"Photo Editing",       color:"#22d3ee"},
+    {id:"bg",      ar:"إزالة الخلفية",           en:"Background Removal",  color:"#8b6cff"},
+    {id:"img",     ar:"ضغط الصور",               en:"Image Compression",   color:"#12b981"},
+    {id:"video",   ar:"ضغط الفيديو",             en:"Video Compression",   color:"#ef5b5b"},
+    {id:"conv",    ar:"تحويل الصيغ",             en:"File Conversion",     color:"#3b82f6"},
+    {id:"pdfedit", ar:"تحرير PDF",               en:"PDF Editing",         color:"#fb923c"},
+    {id:"img2pdf", ar:"صور إلى PDF والعكس",      en:"Image to PDF",        color:"#f472b6"},
+    {id:"pdf",     ar:"أدوات PDF",               en:"PDF Tools",           color:"#f59e0b"},
+    {id:"thumb",   ar:"الثمبنيل والصور المصغرة", en:"Thumbnails",          color:"#eab308"},
+    {id:"social",  ar:"محتوى السوشيال ميديا",    en:"Social Content",      color:"#ec4899"},
+    {id:"dl",      ar:"تنزيل فيديوهات السوشيال", en:"Social Video Download", color:"#38bdf8"},
+    {id:"sub",     ar:"الترجمة والترجمة النصية", en:"Translation & Subs",  color:"#8b5cf6"},
+    {id:"rec",     ar:"تسجيل الشاشة",            en:"Screen Recording",    color:"#ef4444"},
+    {id:"music",   ar:"الموسيقى وصناعة الأغاني", en:"Music & Songs",       color:"#f43f5e"},
+    {id:"audio",   ar:"الصوت",                   en:"Audio",               color:"#ec4899"},
+    {id:"wm",      ar:"إزالة العلامات المائية",  en:"Watermark Removal",   color:"#0ea5e9"},
+    {id:"ai",      ar:"الذكاء الاصطناعي",        en:"AI Tools",            color:"#a855f7"},
+    {id:"enhance", ar:"تحسين الصور",             en:"Image Enhancement",   color:"#06b6d4"},
+    {id:"text",    ar:"النصوص",                  en:"Text & Writing",      color:"#14b8a6"},
+    {id:"gen",     ar:"توليد النصوص",             en:"AI Writing",          color:"#c084fc"},
+    {id:"clean",   ar:"تنظيف النصوص",             en:"Text Cleaners",       color:"#2dd4bf"},
+    {id:"dev",     ar:"أدوات المطورين",          en:"Developer Tools",     color:"#6366f1"},
+    {id:"privacy", ar:"الخصوصية",                en:"Privacy",             color:"#94a3b8"},
+    {id:"pass",    ar:"كلمات المرور",             en:"Passwords",           color:"#22c55e"},
+    {id:"seo",     ar:"SEO",                     en:"SEO",                 color:"#84cc16"},
+    {id:"res",     ar:"ستوك وخطوط",              en:"Stock & Fonts",       color:"#10b981"}
+  ];
+
+  var ICONS = {
+    bg:'<circle cx="12" cy="9" r="4"/><path d="M4 20c2.2-3 5-4.4 8-4.4s5.8 1.4 8 4.4"/>',
+    img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-7 7"/>',
+    video:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/>',
+    conv:'<path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/>',
+    pdf:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 14h5"/><path d="M9.5 17h3"/>',
+    ai:'<path d="M12 3l1.9 5.1L19 10l-4.5 3.2L15.7 18 12 15.2 8.3 18l1.2-4.8L5 10l5.1-1.9z"/>',
+    enhance:'<path d="M14 4l1.2 3.2L18.4 8l-3.2 1.2L14 12.4l-1.2-3.2L9.6 8l3.2-.8z"/><circle cx="16.5" cy="16.5" r="3.2"/><path d="M3.5 20.5l4-4"/>',
+    audio:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/>',
+    text:'<path d="M5 6h14"/><path d="M12 6v12"/><path d="M9 18h6"/>',
+    dev:'<path d="M9 8l-4 4 4 4"/><path d="M15 8l4 4-4 4"/>',
+    privacy:'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9.4 12l1.8 1.8L15 10"/>',
+    seo:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/><path d="M8.6 11h4.8"/>',
+    vid:'<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/>',
+    edit:'<path d="M4 20h4L20 8l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+    music:'<circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="15" r="2.5"/><path d="M9.5 17V7l10-2v10"/>',
+    sub:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M6.5 14h5"/><path d="M14 14h3.5"/>',
+    rec:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/>',
+    thumb:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 15l3-4 2.5 3L16 11l3 4z"/>',
+    wm:'<path d="M4 20L20 4"/><rect x="4" y="4" width="16" height="16" rx="3"/>',
+    social:'<circle cx="7" cy="12" r="3"/><circle cx="17" cy="6" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="M9.6 10.7l5-3.2"/><path d="M9.6 13.3l5 3.2"/>',
+    pdfedit:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 15l2-2 3 3"/>',
+    res:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15l-5-4-6 6"/>',
+    dl:'<path d="M12 4v11"/><path d="M8 11l4 4 4-4"/><path d="M5 20h14"/>',
+    img2pdf:'<path d="M7 3h7l4 4v14H7z"/><circle cx="11" cy="13" r="2"/><path d="M9 18l2-2 2 2"/>',
+    pass:'<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8.5 10V7.5a3.5 3.5 0 017 0V10"/>',
+    gen:'<path d="M11 4l1.5 4.1L17 9.5l-4.5 1.4L11 15l-1.5-4.1L5 9.5l4.5-1.4z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/>',
+    clean:'<path d="M4 7h16"/><path d="M7 12h10"/><path d="M9 17h6"/>'
+  };
+
+  /* n:[ar,en]  d:[ar,en]  l:[ar,en] (limits)  p:free|mix */
+  var T = [
+  {c:"bg",p:"free",u:"https://www.adobe.com/express/feature/image/remove-background",
+   n:["أدوبي إكسبريس","Adobe Express"],
+   d:["إزالة خلفية الصور بالذكاء الاصطناعي وتحويلها لـPNG شفاف في ثواني.","AI background removal that hands you a clean transparent PNG in seconds."],
+   l:["بدون علامة مائية، وأقصى حجم 50 ميجا","No watermark, 50MB max"]},
+  {c:"bg",p:"free",u:"https://www.photoroom.com/tools/background-remover",
+   n:["فوتو روم","Photoroom"],
+   d:["إزالة الخلفية وتجهيز صور منتجات بخلفيات جاهزة من الموبايل.","Remove backgrounds and stage product shots with ready-made backdrops on mobile."],
+   l:["التصدير بدقة عالية محدود","High-resolution export is limited"]},
+  {c:"bg",p:"free",u:"https://clipdrop.co/remove-background",
+   n:["كليب دروب","Clipdrop"],
+   d:["مزيل خلفية سريع ودقيق مع أدوات ذكاء اصطناعي تانية في نفس المكان.","Fast, precise background removal with a wider AI toolkit in the same place."],
+   l:["بحد يومي للاستخدام","Daily usage cap"]},
+  {c:"bg",p:"free",u:"https://pixlr.com/remove-background/",
+   n:["بيكسلر","Pixlr"],
+   d:["مزيل خلفية مجاني بيحفظ بخلفية شفافة أو بيضاء أو سوداء.","Free background remover that saves transparent, white or black output."],
+   l:["مجاني مع كريدتات يومية للأدوات الذكية","Free with daily AI credits"]},
+  {c:"img",p:"free",u:"https://tinypng.com/",
+   n:["تيني بي إن جي","TinyPNG"],
+   d:["ضغط PNG وJPEG وWebP بتقليل الألوان بدون فرق ملحوظ في الشكل.","Compress PNG, JPEG and WebP by smart colour reduction with no visible loss."],
+   l:["20 صورة في المرة، 5 ميجا للصورة","20 images per run, 5MB each"]},
+  {c:"img",p:"free",u:"https://squoosh.app/",
+   n:["سكوش","Squoosh"],
+   d:["ضغط وتحويل الصور جوه المتصفح مع مقارنة مباشرة قبل وبعد.","Compress and convert images inside the browser with a live before/after view."],
+   l:["مجاني بالكامل والصور مش بترتفع","Completely free, files never upload"]},
+  {c:"img",p:"free",u:"https://imagecompressor.com/",
+   n:["إيميج كومبريسور","Image Compressor"],
+   d:["ضغط JPEG وPNG وWebP وSVG بشريط جودة لكل صورة لوحدها.","Compress JPEG, PNG, WebP and SVG with a quality slider per image."],
+   l:["شغال في المتصفح بدون رفع","Runs in the browser, no upload"]},
+  {c:"img",p:"free",u:"https://www.iloveimg.com/compress-image",
+   n:["آي لوف إيميج","iLoveIMG"],
+   d:["ضغط دفعات صور كبيرة، وكمان تحويل وتغيير مقاس في نفس الموقع.","Compress large image batches, plus convert and resize in the same place."],
+   l:["معالجة محدودة يوميًا","Daily processing cap"]},
+  {c:"video",p:"free",u:"https://handbrake.fr/",
+   n:["هاند بريك","HandBrake"],
+   d:["برنامج مجاني مفتوح المصدر لضغط وتحويل الفيديو على الكمبيوتر.","Free open-source app for compressing and converting video on your computer."],
+   l:["بدون علامة مائية وبدون حد للحجم","No watermark, no size limit"]},
+  {c:"video",p:"free",u:"https://clideo.com/compress-video",
+   n:["كلايديو","Clideo"],
+   d:["ضغط فيديو أونلاين مع اختيار نسبة التصغير ومقاس جاهز للسوشيال.","Online video compression with a size slider and social-ready presets."],
+   l:["لحد 500 ميجا، والتصدير بعلامة مائية","Up to 500MB; exports carry a watermark"]},
+  {c:"video",p:"free",u:"https://www.freeconvert.com/video-compressor",
+   n:["فري كونفرت","FreeConvert"],
+   d:["تحديد حجم الملف النهائي أو نسبة من الأصل مع ضبط الكوديك.","Set a target file size or a percentage of the original, with codec control."],
+   l:["حد أقصى لحجم الملف","Capped file size"]},
+  {c:"video",p:"free",u:"https://www.veed.io/tools/video-compressor",
+   n:["فيد","VEED"],
+   d:["ضغط فيديو مع قص وترجمة تلقائية في نفس المحرر.","Compress video with trimming and auto-subtitles in the same editor."],
+   l:["التصدير محدود","Export is capped"]},
+  {c:"conv",p:"free",u:"https://cloudconvert.com/",
+   n:["كلاود كونفرت","CloudConvert"],
+   d:["تحويل بين أكتر من 200 صيغة مع تحكم دقيق في إعدادات التحويل.","Convert between 200+ formats with fine control over the settings."],
+   l:["نقاط مجانية: 1 جيجا و5 دقايق للملف","Free credits: 1GB and 5 minutes per file"]},
+  {c:"conv",p:"free",u:"https://convertio.co/",
+   n:["كونفرتيو","Convertio"],
+   d:["أكتر من 300 صيغة و25 ألف نوع تحويل، وبيدعم كلاود درايف.","300+ formats and 25,000 conversion types, with cloud drive import."],
+   l:["حد أقصى لحجم الملف","Capped file size"]},
+  {c:"conv",p:"free",u:"https://www.zamzar.com/",
+   n:["زامزار","Zamzar"],
+   d:["محوّل قديم وموثوق للفيديو والصوت والصور والكتب الإلكترونية.","A long-standing converter for video, audio, images and ebooks."],
+   l:["عدد تحويلات محدود","Limited conversions"]},
+  {c:"conv",p:"free",u:"https://www.online-convert.com/",
+   n:["أونلاين كونفرت","Online-Convert"],
+   d:["محولات جاهزة للفيديو والصور والصوت والمستندات بدون تسجيل.","Ready-made converters for video, images, audio and documents, no signup."],
+   l:["حدود على حجم الملف ووقت المعالجة","Caps on file size and processing time"]},
+  {c:"pdf",p:"free",u:"https://www.ilovepdf.com/",
+   n:["آي لوف PDF","iLovePDF"],
+   d:["دمج وتقسيم وضغط وتحويل PDF لـWord وصور، وتوقيع إلكتروني.","Merge, split, compress, convert to Word or images, and e-sign PDFs."],
+   l:["أدوات مجانية بحد للاستخدام","Free tools with usage caps"]},
+  {c:"pdf",p:"free",u:"https://smallpdf.com/",
+   n:["سمول PDF","Smallpdf"],
+   d:["أكتر من 30 أداة PDF للتحويل والضغط والتعديل من المتصفح.","30+ PDF tools to convert, compress and edit straight from the browser."],
+   l:["مهام محدودة يوميًا","Daily task cap"]},
+  {c:"pdf",p:"free",u:"https://tools.pdf24.org/en/",
+   n:["PDF24","PDF24 Tools"],
+   d:["مجموعة أدوات PDF مجانية بالكامل وبدون تسجيل ولا علامات مائية.","A fully free PDF suite with no signup and no watermarks."],
+   l:["بدون حدود على عدد الملفات","No limits on the number of files"]},
+  {c:"pdf",p:"free",u:"https://www.sejda.com/pdf-editor",
+   n:["سيجدا","Sejda"],
+   d:["تعديل نصوص وروابط ونماذج جوه الـPDF، وفيه نسخة سطح مكتب أوفلاين.","Edit text, links and forms inside a PDF, with an offline desktop version."],
+   l:["حد يومي وحجم ملف محدود","Daily and file-size caps"]},
+  {c:"ai",p:"free",u:"https://chatgpt.com/",
+   n:["شات جي بي تي","ChatGPT"],
+   d:["أشهر مساعد ذكاء اصطناعي للكتابة والتحليل والبرمجة.","The best-known AI assistant for writing, analysis and code."],
+   l:["حد رسائل في النسخة المجانية","Message cap on the free tier"]},
+  {c:"ai",p:"free",u:"https://claude.ai/",
+   n:["كلود","Claude"],
+   d:["مساعد قوي في تحليل الملفات الطويلة والكتابة المنظمة والكود.","A strong assistant for long documents, structured writing and code."],
+   l:["حد استخدام","Usage cap"]},
+  {c:"ai",p:"free",u:"https://gemini.google.com/",
+   n:["جيميني","Gemini"],
+   d:["مساعد جوجل الذكي مع تكامل مع تطبيقات جوجل والصور.","Google's AI assistant, wired into Google apps and image tools."],
+   l:["حدود استخدام يومية","Daily usage limits"]},
+  {c:"ai",p:"free",u:"https://www.perplexity.ai/",
+   n:["بيربليكسيتي","Perplexity"],
+   d:["محرك بحث بالذكاء الاصطناعي بيرد بمصادر وروابط تقدر تراجعها.","An AI search engine that answers with sources and links you can check."],
+   l:["بحث متقدم محدود","Advanced searches are capped"]},
+  {c:"enhance",p:"free",u:"https://upscayl.org/",
+   n:["أبسكايل","Upscayl"],
+   d:["تكبير الصور بالذكاء الاصطناعي على جهازك بدون رفع أي ملف.","AI image upscaling that runs locally, with nothing uploaded."],
+   l:["مجاني ومفتوح المصدر، بيحتاج جهاز قوي","Free and open source; needs a decent GPU"]},
+  {c:"enhance",p:"free",u:"https://bigjpg.com/",
+   n:["بيج جيه بي جي","Bigjpg"],
+   d:["تكبير الصور والرسومات بدون فقدان تفاصيل، قوي في رسومات الأنيمي.","Enlarge photos and artwork without losing detail; strong on anime art."],
+   l:["حد للحجم والعدد","Size and count caps"]},
+  {c:"enhance",p:"free",u:"https://letsenhance.io/",
+   n:["لتس إنهانس","Let's Enhance"],
+   d:["تحسين وتكبير الصور مع تصحيح تلقائي للألوان والإضاءة.","Upscale and enhance images with automatic colour and light correction."],
+   l:["عدد صور محدود","Limited images"]},
+  {c:"enhance",p:"free",u:"https://www.waifu2x.net/",
+   n:["وايفو 2x","waifu2x"],
+   d:["تكبير وإزالة تشويش للصور والرسومات بجودة عالية ومجاني.","Free upscaling and denoising for images and illustrations."],
+   l:["مجاني بالكامل، وأبطأ على الملفات الكبيرة","Free; slower on large files"]},
+  {c:"audio",p:"free",u:"https://www.audacityteam.org/",
+   n:["أوداسيتي","Audacity"],
+   d:["برنامج مجاني مفتوح المصدر لتسجيل وتحرير الصوت على الكمبيوتر.","Free open-source audio recorder and editor for the desktop."],
+   l:["بدون حدود وبدون علامة مائية","No limits, no watermark"]},
+  {c:"audio",p:"free",u:"https://elevenlabs.io/",
+   n:["إليفن لابز","ElevenLabs"],
+   d:["توليد أصوات بشرية واقعية بالعربي والإنجليزي من النص.","Realistic AI voice generation in Arabic and English from text."],
+   l:["دقايق محدودة شهريًا","Monthly minute cap"]},
+  {c:"audio",p:"free",u:"https://vocalremover.org/",
+   n:["فوكال ريموفر","Vocal Remover"],
+   d:["فصل الغناء عن الموسيقى وعزل الآلات من أي أغنية.","Split vocals from instrumentals and isolate stems from any track."],
+   l:["مجاني بحد لحجم الملف","Free with a file-size cap"]},
+  {c:"text",p:"free",u:"https://quillbot.com/",
+   n:["كويل بوت","QuillBot"],
+   d:["إعادة صياغة وتلخيص وتدقيق للنصوص بالعربي والإنجليزي.","Paraphrase, summarise and proofread in Arabic and English."],
+   l:["عدد كلمات محدود","Word cap"]},
+  {c:"text",p:"free",u:"https://www.deepl.com/translator",
+   n:["ديب إل","DeepL"],
+   d:["ترجمة دقيقة جدًا بين اللغات مع الحفاظ على الأسلوب.","Very accurate translation that keeps your tone and style."],
+   l:["حد أحرف","Character cap"]},
+  {c:"text",p:"free",u:"https://www.grammarly.com/",
+   n:["جرامرلي","Grammarly"],
+   d:["تصحيح قواعد وإملاء وأسلوب الكتابة الإنجليزية وأنت بتكتب.","Grammar, spelling and style correction for English as you write."],
+   l:["المزايا المتقدمة غير متاحة","Advanced suggestions are not included"]},
+  {c:"text",p:"free",u:"https://hemingwayapp.com/",
+   n:["هيمنجواي","Hemingway Editor"],
+   d:["تبسيط الكتابة الإنجليزية وتحديد الجمل الطويلة والمعقدة.","Simplify English writing and flag long, complex sentences."],
+   l:["النسخة المجانية بدون مدقق AI","Free version skips the AI check"]},
+  {c:"dev",p:"free",u:"https://regex101.com/",
+   n:["ريجيكس 101","regex101"],
+   d:["بناء واختبار وتصحيح التعبيرات النمطية بشرح لكل جزء.","Build, test and debug regular expressions with a line-by-line explanation."],
+   l:["مجاني بدون حساب","Free, no account"]},
+  {c:"dev",p:"free",u:"https://jsonformatter.org/",
+   n:["JSON فورماتر","JSON Formatter"],
+   d:["تنسيق والتحقق من JSON وتصغيره وتصحيح أخطائه.","Format, validate, minify and fix JSON."],
+   l:["مجاني بالكامل","Completely free"]},
+  {c:"dev",p:"free",u:"https://codepen.io/",
+   n:["كود بن","CodePen"],
+   d:["محرر كود أونلاين لتجربة HTML وCSS وJS ومشاركة النتيجة.","An online editor to try HTML, CSS and JS and share the result."],
+   l:["المشاريع الخاصة غير متاحة","Private pens are not included"]},
+  {c:"dev",p:"free",u:"https://caniuse.com/",
+   n:["كان أي يوز","Can I Use"],
+   d:["جداول دعم المتصفحات لكل خاصية CSS وHTML وJS.","Browser support tables for every CSS, HTML and JS feature."],
+   l:["مجاني بدون حساب","Free, no account"]},
+  {c:"dev",p:"free",u:"https://excalidraw.com/",
+   n:["إكسكاليدرو","Excalidraw"],
+   d:["سبورة رسم تخطيطي بشكل يدوي للشرح والخطط السريعة.","A hand-drawn style whiteboard for quick diagrams and plans."],
+   l:["مجاني والتعاون الحي بدون تسجيل","Free; live collaboration without signup"]},
+  {c:"privacy",p:"free",u:"https://proton.me/mail",
+   n:["بروتون ميل","Proton Mail"],
+   d:["بريد مشفّر من طرف لطرف بدون تتبع وبدون إعلانات.","End-to-end encrypted email with no tracking and no ads."],
+   l:["سعة تخزين محدودة","Limited storage"]},
+  {c:"privacy",p:"free",u:"https://bitwarden.com/",
+   n:["بيت واردن","Bitwarden"],
+   d:["مدير كلمات سر مفتوح المصدر بمزامنة على كل الأجهزة.","Open-source password manager that syncs across every device."],
+   l:["مجاني لعدد أجهزة غير محدود","Free for unlimited devices"]},
+  {c:"privacy",p:"free",u:"https://haveibeenpwned.com/",
+   n:["هاف آي بين باوند","Have I Been Pwned"],
+   d:["اعرف إذا بريدك أو رقمك ظهر في تسريب بيانات معروف.","Check whether your email or phone appeared in a known breach."],
+   l:["مجاني بالكامل","Completely free"]},
+  {c:"privacy",p:"free",u:"https://signal.org/",
+   n:["سيجنال","Signal"],
+   d:["مراسلات ومكالمات مشفرة بالكامل ومجانية بدون إعلانات.","Fully encrypted messaging and calls, free and ad-free."],
+   l:["مجاني بدون حدود","Free with no limits"]},
+  {c:"seo",p:"free",u:"https://search.google.com/search-console/about",
+   n:["سيرش كونسول","Search Console"],
+   d:["أداة جوجل المجانية لمتابعة أداء موقعك في البحث وإصلاح الأخطاء.","Google's free tool for search performance and fixing site issues."],
+   l:["مجاني لأي موقع تملكه","Free for any site you own"]},
+  {c:"seo",p:"free",u:"https://ahrefs.com/free-seo-tools",
+   n:["أدوات Ahrefs المجانية","Ahrefs Free Tools"],
+   d:["أدوات مجانية من Ahrefs لفحص الروابط والكلمات وصحة الموقع.","Ahrefs' free toolkit for backlinks, keywords and site health."],
+   l:["حدود استخدام يومية","Daily usage caps"]},
+  {c:"seo",p:"free",u:"https://neilpatel.com/ubersuggest/",
+   n:["أوبرسجست","Ubersuggest"],
+   d:["بحث كلمات مفتاحية وتحليل منافسين واقتراحات محتوى.","Keyword research, competitor analysis and content ideas."],
+   l:["بحث مجاني محدود يوميًا","Limited free searches per day"]},
+  {c:"seo",p:"free",u:"https://trends.google.com/",
+   n:["جوجل تريندز","Google Trends"],
+   d:["اتجاهات البحث في جوجل عبر الزمن والمناطق للمقارنة.","Google search trends over time and by region, for comparison."],
+   l:["مجاني بالكامل","Completely free"]},
+  {c:"vid",p:"free",u:"https://www.capcut.com/",
+   n:["كاب كات","CapCut"],
+   d:["محرر فيديو أونلاين بأدوات ذكاء اصطناعي وقوالب جاهزة للسوشيال.","Online video editor with AI tools and ready-made social templates."],
+   l:["الأساسيات مجانية، وبعض العناصر مقفولة","Basics are free; some assets are locked"]},
+  {c:"vid",p:"free",u:"https://clipchamp.com/",
+   n:["كليب تشامب","Clipchamp"],
+   d:["محرر فيديو من مايكروسوفت بيشتغل في المتصفح وعلى ويندوز.","Microsoft's video editor that runs in the browser and on Windows."],
+   l:["التصدير بدقة أعلى محدود","Higher-resolution export is limited"]},
+  {c:"vid",p:"free",u:"https://www.blackmagicdesign.com/products/davinciresolve",
+   n:["دافنشي ريزولف","DaVinci Resolve"],
+   d:["مونتاج وتصحيح ألوان احترافي بنسخة مجانية كاملة المزايا.","Professional editing and colour grading with a full free version."],
+   l:["مجاني بالكامل وبدون علامة مائية","Completely free with no watermark"]},
+  {c:"vid",p:"free",u:"https://shotcut.org/",
+   n:["شوت كت","Shotcut"],
+   d:["مونتاج مفتوح المصدر بدون علامات مائية وبدون حدود على التصدير.","Open-source editing with no watermarks and no export limits."],
+   l:["مجاني بالكامل ومفتوح المصدر","Completely free and open source"]},
+  {c:"vid",p:"free",u:"https://www.kapwing.com/",
+   n:["كاب وينج","Kapwing"],
+   d:["محرر فيديو أونلاين مع ترجمة تلقائية وتغيير مقاس للسوشيال.","Online editor with auto-subtitles and social resizing."],
+   l:["التصدير بعلامة مائية","Exports carry a watermark"]},
+  {c:"edit",p:"free",u:"https://www.photopea.com/",
+   n:["فوتوبيا","Photopea"],
+   d:["بديل فوتوشوب في المتصفح بيفتح ملفات PSD ويشتغل بطبقات.","A browser Photoshop alternative that opens PSD files with layers."],
+   l:["مجاني مع إعلانات","Free, with ads"]},
+  {c:"edit",p:"free",u:"https://pixlr.com/editor/",
+   n:["بيكسلر إيديتور","Pixlr Editor"],
+   d:["محرر صور متقدم بطبقات وأدوات احترافية جوه المتصفح.","Advanced layered photo editor with pro tools in the browser."],
+   l:["الأدوات الأساسية مجانية، والذكاء الاصطناعي بكريدتات","Core tools free; AI features use credits"]},
+  {c:"edit",p:"free",u:"https://www.gimp.org/",
+   n:["جيمب","GIMP"],
+   d:["برنامج تحرير صور مجاني ومفتوح المصدر لكل أنظمة التشغيل.","Free, open-source image editor for every desktop OS."],
+   l:["مجاني بالكامل بدون علامة مائية","Completely free with no watermark"]},
+  {c:"edit",p:"free",u:"https://krita.org/",
+   n:["كريتا","Krita"],
+   d:["برنامج رسم وتلوين رقمي مجاني مخصص للرسامين.","A free digital painting and illustration studio built for artists."],
+   l:["مجاني ومفتوح المصدر","Free and open source"]},
+  {c:"edit",p:"free",u:"https://www.figma.com/",
+   n:["فيجما","Figma"],
+   d:["تصميم واجهات وموك أب وبروتوتايب بشكل تعاوني في المتصفح.","Collaborative interface design, mockups and prototypes in the browser."],
+   l:["مجاني للأفراد","Free for individuals"]},
+  {c:"edit",p:"free",u:"https://www.fotor.com/",
+   n:["فوتور","Fotor"],
+   d:["تحرير صور وتصميمات جاهزة مع أدوات ذكاء اصطناعي.","Photo editing and ready-made designs with AI tools."],
+   l:["الأساسيات مجانية","Basics are free"]},
+  {c:"music",p:"free",u:"https://www.bandlab.com/",
+   n:["باند لاب","BandLab"],
+   d:["استوديو موسيقى أونلاين مجاني للتسجيل والمزج والتعاون.","Free online music studio for recording, mixing and collaborating."],
+   l:["مجاني بدون علامة مائية","Free with no watermark"]},
+  {c:"music",p:"free",u:"https://suno.com/",
+   n:["سونو","Suno"],
+   d:["توليد أغاني كاملة بالكلمات والغناء من وصف نصي.","Generate full songs with vocals from a text prompt."],
+   l:["عدد أغاني محدود شهريًا","Monthly song cap"]},
+  {c:"music",p:"free",u:"https://ultimatevocalremover.com/",
+   n:["ألتيمت فوكال ريموفر","Ultimate Vocal Remover"],
+   d:["برنامج مجاني مفتوح المصدر لفصل الغناء عن الموسيقى على جهازك.","A free open-source app that splits vocals from instrumentals on your machine."],
+   l:["مجاني ومفتوح المصدر · بيشتغل على جهازك","Free and open source · runs on your machine"]},
+  {c:"music",p:"free",u:"https://freesound.org/",
+   n:["فري ساوند","Freesound"],
+   d:["مكتبة مؤثرات صوتية ومقاطع مجانية بترخيص كرييتف كومنز.","A library of free sound effects and samples under Creative Commons."],
+   l:["مجاني مع تسجيل، وبعض الأصوات بترخيص مختلف","Free with an account; some sounds use other licences"]},
+  {c:"sub",p:"free",u:"https://translate.google.com/",
+   n:["ترجمة جوجل","Google Translate"],
+   d:["ترجمة فورية لأكتر من 100 لغة، مع ترجمة الصور والمستندات.","Instant translation across 100+ languages, including images and documents."],
+   l:["مجاني بالكامل","Completely free"]},
+  {c:"sub",p:"free",u:"https://www.nikse.dk/subtitleedit",
+   n:["سبتايتل إديت","Subtitle Edit"],
+   d:["برنامج مجاني لتحرير التراجم ومزامنتها مع الفيديو على ويندوز وماك ولينكس.","A free subtitle editor with video sync for Windows, macOS and Linux."],
+   l:["مجاني ومفتوح المصدر · ويندوز وماك ولينكس","Free and open source · Windows, macOS and Linux"]},
+  {c:"sub",p:"free",u:"https://amara.org/",
+   n:["أمارا","Amara"],
+   d:["إضافة ترجمات وتسميات توضيحية للفيديو بشكل تعاوني ومجاني.","Collaborative, free video subtitling and captioning."],
+   l:["مجاني للمشاريع العامة والتعاونية","Free for public and collaborative projects"]},
+  {c:"rec",p:"free",u:"https://www.loom.com/",
+   n:["لوم","Loom"],
+   d:["تسجيل الشاشة والكاميرا ومشاركة الفيديو بلينك فوري.","Record your screen and camera and share the video with a link instantly."],
+   l:["عدد فيديوهات محدود","Video count cap"]},
+  {c:"rec",p:"free",u:"https://obsproject.com/",
+   n:["OBS ستوديو","OBS Studio"],
+   d:["بث وتسجيل شاشة مجاني ومفتوح المصدر بدون حدود.","Free, open-source screen recording and streaming with no limits."],
+   l:["مجاني بالكامل بدون علامة مائية","Completely free with no watermark"]},
+  {c:"rec",p:"free",u:"https://getsharex.com/",
+   n:["شير إكس","ShareX"],
+   d:["أداة ويندوز مجانية للسكرين شوت وتسجيل الشاشة والرفع التلقائي.","A free Windows tool for screenshots, screen recording and auto-upload."],
+   l:["مجاني ومفتوح المصدر لويندوز","Free and open source, Windows only"]},
+  {c:"thumb",p:"free",u:"https://www.canva.com/create/youtube-thumbnails/",
+   n:["كانفا ثمبنيل","Canva Thumbnails"],
+   d:["قوالب ثمبنيل جاهزة ليوتيوب تتعدل بالسحب والإفلات.","Ready YouTube thumbnail templates you edit by drag and drop."],
+   l:["القوالب مجانية، وبعض العناصر مقفولة","Templates are free; some elements are locked"]},
+  {c:"thumb",p:"free",u:"https://pixelied.com/",
+   n:["بيكسيليد","Pixelied"],
+   d:["محرر تصميم أونلاين بآلاف القوالب والصور الجاهزة.","Online design editor with thousands of templates and photos."],
+   l:["حد للتحميل","Download cap"]},
+  {c:"thumb",p:"free",u:"https://snappa.com/",
+   n:["سنابا","Snappa"],
+   d:["تصميم صور سوشيال وثمبنيل بسرعة من قوالب احترافية.","Fast social graphics and thumbnails from pro templates."],
+   l:["عدد تحميلات محدود شهريًا","Monthly download cap"]},
+  {c:"wm",p:"free",u:"https://www.watermarkremover.io/",
+   n:["ووترمارك ريموفر","WatermarkRemover.io"],
+   d:["إزالة العلامات المائية من الصور بالذكاء الاصطناعي.","AI removal of watermarks from images."],
+   l:["عدد صور محدود","Image count cap"]},
+  {c:"wm",p:"free",u:"https://www.media.io/watermark-remover.html",
+   n:["ميديا آيو","Media.io Watermark Remover"],
+   d:["إزالة العلامة المائية من الفيديو أونلاين بدون برامج.","Remove watermarks from video online with no software."],
+   l:["حد لحجم أو مدة الملف","Size or length cap"]},
+  {c:"social",p:"free",u:"https://buffer.com/",
+   n:["بافر","Buffer"],
+   d:["جدولة ونشر على كل المنصات مع تحليل بسيط للأداء.","Schedule and publish across platforms with simple analytics."],
+   l:["قنوات ومنشورات محدودة","Limited channels and queued posts"]},
+  {c:"social",p:"free",u:"https://later.com/",
+   n:["ليتر","Later"],
+   d:["تخطيط وجدولة انستجرام وتيك توك مع معاينة الفيد.","Plan and schedule Instagram and TikTok posts with a grid preview."],
+   l:["منشورات محدودة","Limited scheduled posts"]},
+  {c:"social",p:"free",u:"https://metricool.com/",
+   n:["ميتروكول","Metricool"],
+   d:["تحليل أداء السوشيال ميديا وجدولة المنشورات في لوحة واحدة.","Social analytics and post scheduling in one dashboard."],
+   l:["حدود على الشبكات والتقارير","Limits on networks and reports"]},
+  {c:"pdfedit",p:"free",u:"https://www.pdfescape.com/",
+   n:["PDF إسكيب","PDFescape"],
+   d:["تعديل PDF وملء النماذج أونلاين بدون تسجيل.","Edit PDFs and fill in forms online without signing up."],
+   l:["حد لحجم الملف وعدد الصفحات في المجاني","Free tier caps file size and page count"]},
+  {c:"pdfedit",p:"free",u:"https://www.pdfgear.com/",
+   n:["PDF جير","PDFgear"],
+   d:["محرر PDF مجاني للكمبيوتر والأونلاين بدون علامة مائية.","Free PDF editor for desktop and web with no watermark."],
+   l:["مجاني بالكامل","Completely free"]},
+  {c:"res",p:"free",u:"https://unsplash.com/",
+   n:["أنسبلاش","Unsplash"],
+   d:["صور فوتوغرافية مجانية بجودة عالية وترخيص مفتوح.","Free high-resolution photography under an open licence."],
+   l:["مجاني للاستخدام الشخصي والتجاري","Free for personal and commercial use"]},
+  {c:"res",p:"free",u:"https://www.pexels.com/",
+   n:["بيكسلز","Pexels"],
+   d:["صور وفيديوهات مجانية للاستخدام التجاري بدون إسناد.","Free photos and videos for commercial use with no attribution needed."],
+   l:["مجاني بدون تسجيل للتحميل","Free; no signup to download"]},
+  {c:"res",p:"free",u:"https://pixabay.com/",
+   n:["بيكسا باي","Pixabay"],
+   d:["أكتر من 6 مليون صورة وفيديو وموسيقى مجانية.","6M+ free images, videos and music."],
+   l:["مجاني للاستخدام التجاري","Free for commercial use"]},
+  {c:"res",p:"free",u:"https://fonts.google.com/",
+   n:["جوجل فونتس","Google Fonts"],
+   d:["خطوط مجانية مفتوحة المصدر للعربي واللاتيني.","Free open-source fonts, including Arabic families."],
+   l:["مجاني بدون حدود","Free with no limits"]},
+  {c:"res",p:"free",u:"https://mixkit.co/",
+   n:["ميكس كيت","Mixkit"],
+   d:["مقاطع فيديو وموسيقى ومؤثرات مجانية لمشاريع المونتاج.","Free stock video, music and sound effects for your edits."],
+   l:["مجاني مع ترخيص واضح لكل عنصر","Free, with a clear licence per asset"]},
+  {c:"dl",p:"free",u:"https://ssstik.io/",
+   n:["SSSTik","SSSTikTok"],
+   d:["تنزيل فيديوهات تيك توك من غير علامة مائية، وكمان الصوت MP3.","Save TikTok videos without the watermark, plus MP3 audio."],
+   l:["تيك توك · بدون علامة مائية · MP4 وMP3","TikTok · no watermark · MP4 and MP3"]},
+  {c:"dl",p:"free",u:"https://snaptik.app/",
+   n:["سناب تيك","SnapTik"],
+   d:["تنزيل فيديوهات تيك توك بجودة HD من غير علامة مائية.","Download TikTok videos in HD with no watermark."],
+   l:["تيك توك · بدون علامة مائية · HD","TikTok · no watermark · HD"]},
+  {c:"dl",p:"free",u:"https://snapsave.app/",
+   n:["سناب سيف","SnapSave"],
+   d:["تنزيل فيديوهات فيسبوك بجودة عالية من غير علامة مائية.","Download Facebook videos in high quality without the watermark."],
+   l:["فيسبوك · بدون علامة مائية · لحد 4K","Facebook · no watermark · up to 4K"]},
+  {c:"dl",p:"free",u:"https://x2download.app/",
+   n:["إكس 2 داونلود","X2Download"],
+   d:["تنزيل فيديوهات وريلز وصور انستجرام بجودة HD.","Save Instagram videos, reels and photos in HD."],
+   l:["انستجرام · ريلز وستوري · HD","Instagram · reels and stories · HD"]},
+  {c:"dl",p:"free",u:"https://yt5s.io/",
+   n:["YT5s","YT5s"],
+   d:["تنزيل فيديوهات وريلز وستوري انستجرام بجودة HD و4K.","Save Instagram videos, reels and stories in HD and 4K."],
+   l:["انستجرام · HD و4K","Instagram · HD and 4K"]},
+  {c:"dl",p:"free",u:"https://snapinsta.app/",
+   n:["سناب انستا","Snapinsta"],
+   d:["تنزيل فيديو وصور وريلز وIGTV من انستجرام أونلاين.","Download Instagram videos, photos, reels and IGTV online."],
+   l:["انستجرام · ريلز وستوري وIGTV","Instagram · reels, stories and IGTV"]},
+  {c:"dl",p:"free",u:"https://www.4kdownload.com/products/videodownloader",
+   n:["4K فيديو داونلودر","4K Video Downloader"],
+   d:["برنامج للكمبيوتر ينزّل من يوتيوب وفيميو وتيك توك وفيسبوك وتويتش.","A desktop app that saves from YouTube, Vimeo, TikTok, Facebook and Twitch."],
+   l:["برنامج سطح مكتب · نسخة مجانية بحدود","Desktop app · free tier with limits"]},
+  {c:"dl",p:"free",u:"https://cobalt.tools/",
+   n:["كوبالت","cobalt"],
+   d:["أداة مفتوحة المصدر بتنزّل من يوتيوب وانستجرام وتيك توك وتويتر.","An open-source downloader for YouTube, Instagram, TikTok and Twitter."],
+   l:["مفتوح المصدر ومجاني","Open source and free"]},
+  {c:"img2pdf",p:"free",u:"https://smallpdf.com/jpg-to-pdf",
+   n:["سمول PDF — صور إلى PDF","Smallpdf JPG to PDF"],
+   d:["تحويل صور JPG وPNG لملف PDF واحد بترتيب تختاره.","Turn JPG and PNG images into one PDF in the order you choose."],
+   l:["مهام محدودة يوميًا","Daily task cap"]},
+  {c:"img2pdf",p:"free",u:"https://tools.pdf24.org/en/images-to-pdf",
+   n:["PDF24 — صور إلى PDF","PDF24 Images to PDF"],
+   d:["تحويل الصور لـPDF مجانًا وبدون حد على عدد الملفات.","Convert images to PDF for free with no limit on files."],
+   l:["مجاني 100% وبدون علامة مائية","100% free with no watermark"]},
+  {c:"img2pdf",p:"free",u:"https://www.adobe.com/acrobat/online/jpg-to-pdf.html",
+   n:["أدوبي — JPG إلى PDF","Adobe JPG to PDF"],
+   d:["تحويل JPG لـPDF مع ترتيب وتدوير الصفحات قبل الحفظ.","Convert JPG to PDF with reordering and rotation before saving."],
+   l:["مجاني للاستخدام الأساسي","Free for basic use"]},
+  {c:"img2pdf",p:"free",u:"https://www.ilovepdf.com/pdf_to_jpg",
+   n:["آي لوف PDF — العكس","iLovePDF PDF to JPG"],
+   d:["استخراج الصور من PDF أو تحويل كل صفحة لصورة JPG.","Extract images from a PDF or turn each page into a JPG."],
+   l:["بحد للاستخدام","Usage caps"]},
+  {c:"pass",p:"free",u:"https://bitwarden.com/password-generator/",
+   n:["بيت واردن — مولّد","Bitwarden Generator"],
+   d:["مولّد كلمات مرور وعبارات سرية قوية يشتغل في المتصفح.","Generate strong passwords and passphrases in the browser."],
+   l:["مجاني بدون حساب","Free, no account needed"]},
+  {c:"pass",p:"free",u:"https://www.lastpass.com/features/password-generator",
+   n:["لاست باس — مولّد","LastPass Generator"],
+   d:["مولّد باسورد قوي بخيارات للطول والأحرف والرموز.","A strong password generator with length, character and symbol options."],
+   l:["مجاني بدون حساب","Free, no account needed"]},
+  {c:"pass",p:"free",u:"https://www.avast.com/random-password-generator",
+   n:["أفاست — مولّد","Avast Generator"],
+   d:["توليد باسورد عشوائي قوي بضغطة واحدة.","Generate a strong random password in one click."],
+   l:["مجاني بالكامل","Completely free"]},
+  {c:"pass",p:"free",u:"https://passwordsgenerator.net/",
+   n:["باسورد جينيراتور","PasswordsGenerator"],
+   d:["مولّد باسورد عشوائي بخيارات للأرقام والرموز والحروف.","A random password generator with options for digits, symbols and letters."],
+   l:["مجاني ويشتغل أوفلاين في المتصفح","Free; runs offline in the browser"]},
+  {c:"pass",p:"free",u:"https://www.passwordmonster.com/",
+   n:["باسورد مونستر","Password Monster"],
+   d:["فاحص قوة كلمة المرور وبيقولك تتكسر في قد إيه.","A strength meter that estimates how long a password would take to crack."],
+   l:["مجاني بدون حساب","Free, no account needed"]},
+  {c:"gen",p:"free",u:"https://copilot.microsoft.com/",
+   n:["كوبايلوت","Microsoft Copilot"],
+   d:["مساعد ذكاء اصطناعي مجاني بيكتب ويحسّن النصوص ويطلع أفكار للمحتوى.","A free AI assistant that drafts and improves text and suggests content ideas."],
+   l:["مجاني بحساب مايكروسوفت","Free with a Microsoft account"]},
+  {c:"clean",p:"free",u:"https://www.textfixer.com/",
+   n:["تيكست فيكسر","Text Fixer"],
+   d:["تنظيف النصوص: شيل السطور الزيادة والمسافات وتغيير الحالة.","Clean text: strip extra line breaks and spaces, and change case."],
+   l:["مجاني بدون حساب","Free, no account needed"]},
+  {c:"clean",p:"free",u:"https://wordcounter.net/",
+   n:["وورد كاونتر","WordCounter"],
+   d:["عدّ الكلمات والحروف ووقت القراءة مع تدقيق أساسي.","Count words, characters and reading time with basic proofreading."],
+   l:["مجاني بدون حساب","Free, no account needed"]},
+  {c:"clean",p:"free",u:"https://www.charactercountonline.com/",
+   n:["كاراكتر كاونت","Character Count"],
+   d:["عدّ الحروف والكلمات والجمل لحظيًا وانت بتكتب.","Count characters, words and sentences live as you type."],
+   l:["مجاني بدون حساب","Free, no account needed"]},
+  {c:"clean",p:"free",u:"https://convertcase.net/",
+   n:["كونفرت كيس","Convert Case"],
+   d:["تحويل حالة الحروف: كابيتال وصغير وعنوان وجملة.","Convert text case: upper, lower, title and sentence case."],
+   l:["مجاني بدون حساب","Free, no account needed"]},
+  {c:"gen",p:"free",u:"https://www.wordtune.com/",
+   n:["وورد تيون","Wordtune"],
+   d:["إعادة صياغة وتحسين الكتابة الإنجليزية بأساليب مختلفة.","Rewrite and improve English writing in different tones."],
+   l:["عدد إعادة صياغة محدود يوميًا","Daily rewrite cap"]}
+  ];
+
+  var NOTES = {
+    dl:{ar:"استخدم الأدوات دي للمحتوى اللي انت مالكه أو عندك إذن باستخدامه. تنزيل محتوى غيرك من غير إذن مخالف لشروط المنصات وحقوق النشر.",
+        en:"Use these for content you own or have permission to use. Downloading other people's content without permission breaks platform terms and copyright."}
+  };
+
+  var I18N = {
+    ar:{
+      brand:"صندوق الأدوات", brandSub:"THE TOOLBOX",
+      badge:"كل الروابط متأكدين منها قبل النشر",
+      h1a:"كل الأدوات اللي تحتاجها", h1b:"في مكان واحد",
+      lede:"أدوات مختارة بعناية لكل شغل المحتوى: مونتاج فيديو، تحرير صور، صوت وموسيقى، ترجمة، تسجيل شاشة، ثمبنيل، إزالة علامات مائية، تنزيل من السوشيال، PDF، ستوك وخطوط، وموارد للمطورين. كل أداة هنا ليها نسخة مجانية شغالة، والحدود مكتوبة على كارت كل أداة. دوّر بالاسم أو اختار القسم، واضغط لتفتح الأداة على موقعها.",
+      stat1:"أداة", stat2:"قسم", stat3:"كلها مجانية", stat4:"آخر تحقق من الروابط", stat4v:"ديسمبر 2026",
+      searchPh:"دوّر على أداة… مثال: خلفية، PDF، صوت",
+      all:"الكل", open:"افتح الأداة", free:"مجاني", mix:"مجاني + باقة", paid:"مدفوع",
+      count:function(n,t){return "<b>"+n+"</b> أداة معروضة من "+t;},
+      emptyT:"مفيش نتيجة بالاسم ده", emptyB:"جرّب كلمة أقصر، أو اختار قسم تاني من فوق.",
+      footTitle:"الروابط بتفتح مواقع خارجية.",
+      footBody:"إحنا مش بنستضيف الملفات ولا بنحتفظ بها. أي ملف بترفعه بيروح على سيرفرات الأداة نفسها حسب سياستها، فاقرا سياسة كل موقع قبل ما ترفع ملفات حساسة.",
+      footCheck:"اتأكدنا من عمل كل أداة وكل رابط بتاريخ 10 ديسمبر 2026.",
+      footLimits:"حدود النسخ المجانية بتتغير من وقت للتاني، والكلمة الأخيرة دايمًا لصفحة الأداة.",
+      note:"ملاحظة"
+    },
+    en:{
+      brand:"The Toolbox", brandSub:"CURATED TOOL DIRECTORY",
+      badge:"Every link checked before publishing",
+      h1a:"Every tool you need", h1b:"in one place",
+      lede:"Hand-picked tools for every part of content production: video and photo editing, audio and music, subtitles, screen recording, thumbnails, watermark removal, social downloads, PDF work, stock and fonts, plus developer and privacy utilities. Every tool here has a working free version, and each card states its limits. Search by name or pick a category, then open the tool on its own site.",
+      stat1:"tools", stat2:"categories", stat3:"all free", stat4:"last link check", stat4v:"Dec 2026",
+      searchPh:"Search tools… e.g. background, PDF, audio",
+      all:"All", open:"Open tool", free:"Free", mix:"Free + paid", paid:"Paid",
+      count:function(n,t){return "<b>"+n+"</b> of "+t+" tools";},
+      emptyT:"Nothing matches that search", emptyB:"Try a shorter word, or pick another category above.",
+      footTitle:"These links open third-party sites.",
+      footBody:"We don't host or store your files. Anything you upload goes to that tool's own servers under its own privacy policy, so read it before uploading anything sensitive.",
+      footCheck:"Every tool and link was checked on 10 December 2026.",
+      footLimits:"Free-tier limits change often. The tool's own page is always the final word.",
+      note:"Note"
+    }
+  };
+
+  var grid=document.getElementById("grid"), chipsEl=document.getElementById("chips"),
+      q=document.getElementById("q"), countEl=document.getElementById("count"),
+      activeEl=document.getElementById("activeLabel");
+  var lang="ar", active="all";
+
+  try{ var saved=localStorage.getItem("toolbox-lang"); if(saved==="en"||saved==="ar") lang=saved; }catch(e){}
+
+  function cat(id){ for(var i=0;i<CATS.length;i++){ if(CATS[i].id===id) return CATS[i]; } return CATS[0]; }
+  function priceTag(t){
+    var k = t.p==="free" ? "free" : (t.p==="paid" ? "paid" : "mix");
+    var cls = t.p==="free" ? "free" : (t.p==="paid" ? "pay" : "mix");
+    return '<span class="tag '+cls+'">'+I18N[lang][k]+'</span>';
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function ix(){ return lang==="ar"?0:1; }
+
+  function buildChips(){
+    var html='<button class="chip" type="button" data-cat="all" aria-pressed="'+(active==="all")+'">'+I18N[lang].all+'<span class="n">'+T.length+'</span></button>';
+    CATS.forEach(function(c){
+      var n=T.filter(function(t){return t.c===c.id;}).length;
+      if(!n) return;
+      html+='<button class="chip" type="button" data-cat="'+c.id+'" aria-pressed="'+(active===c.id)+'">'+esc(c[lang])+'<span class="n">'+n+'</span></button>';
+    });
+    chipsEl.innerHTML=html;
+  }
+
+  function render(){
+    var term=(q.value||"").trim().toLowerCase(), i=ix();
+    var order={}; CATS.forEach(function(c,i){order[c.id]=i;});
+    var list=T.filter(function(t){
+      if(active!=="all" && t.c!==active) return false;
+      if(!term) return true;
+      var hay=(t.n[0]+" "+t.n[1]+" "+t.d[0]+" "+t.d[1]+" "+cat(t.c).ar+" "+cat(t.c).en).toLowerCase();
+      return hay.indexOf(term)!==-1;
+    }).sort(function(a,b){ return order[a.c]-order[b.c]; });
+
+    grid.innerHTML=list.map(function(t,k){
+      var c=cat(t.c);
+      return '<article class="card" style="animation-delay:'+Math.min(k*18,260)+'ms">'+
+        '<div class="head">'+
+          '<span class="tile" style="background:linear-gradient(135deg,'+c.color+', '+c.color+'aa)">'+
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+ICONS[t.c]+'</svg>'+
+          '</span>'+
+          '<div>'+
+            '<h2 class="title">'+esc(t.n[i])+'</h2>'+
+            '<span class="sub">'+esc(t.n[i===0?1:0])+'</span>'+
+          '</div>'+
+        '</div>'+
+        '<p>'+esc(t.d[i])+'</p>'+
+        '<div class="meta">'+
+          priceTag(t)+
+          '<span class="tag">'+esc(t.l[i])+'</span>'+
+        '</div>'+
+        '<a class="go" href="'+esc(t.u)+'" target="_blank" rel="noopener noreferrer">'+I18N[lang].open+
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>'+
+        '</a>'+
+      '</article>';
+    }).join("");
+
+    if(!list.length){
+      grid.innerHTML='<div class="empty"><b>'+I18N[lang].emptyT+'</b>'+I18N[lang].emptyB+'</div>';
+    }
+    countEl.innerHTML=I18N[lang].count(list.length,T.length);
+    var noteEl=document.getElementById("note");
+    if(NOTES[active]){
+      noteEl.innerHTML='<b>'+I18N[lang].note+':</b> '+esc(NOTES[active][lang]);
+      noteEl.style.display="block";
+    } else { noteEl.style.display="none"; noteEl.innerHTML=""; }
+    activeEl.textContent = active==="all" ? "" : cat(active)[lang];
+  }
+
+  function applyLang(){
+    var i18n=I18N[lang];
+    document.documentElement.lang=lang;
+    document.documentElement.dir = lang==="ar" ? "rtl" : "ltr";
+    document.title = lang==="ar" ? "صندوق الأدوات — أدوات المونتاج والمحتوى" : "The Toolbox — content production tools";
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k=el.getAttribute("data-i18n");
+      if(typeof i18n[k]==="string") el.textContent=i18n[k];
+    });
+    q.placeholder=i18n.searchPh;
+    document.getElementById("langAr").setAttribute("aria-pressed", lang==="ar");
+    document.getElementById("langEn").setAttribute("aria-pressed", lang==="en");
+    buildChips();
+    render();
+  }
+
+  chipsEl.addEventListener("click", function(e){
+    var b=e.target.closest(".chip"); if(!b) return;
+    active=b.getAttribute("data-cat");
+    Array.prototype.forEach.call(chipsEl.children,function(x){ x.setAttribute("aria-pressed", String(x===b)); });
+    render();
+  });
+  q.addEventListener("input", render);
+  q.addEventListener("search", render);
+  document.getElementById("langAr").addEventListener("click", function(){ lang="ar"; try{localStorage.setItem("toolbox-lang","ar");}catch(e){} applyLang(); });
+  document.getElementById("langEn").addEventListener("click", function(){ lang="en"; try{localStorage.setItem("toolbox-lang","en");}catch(e){} applyLang(); });
+
+  document.getElementById("statTools").textContent=T.length;
+  document.getElementById("statCats").textContent=CATS.filter(function(c){return T.some(function(t){return t.c===c.id;});}).length;
+  document.getElementById("statFree").textContent=T.filter(function(t){return t.p==="free";}).length;
+  applyLang();
+})();
+</script>
+</body>
+</html>
