@@ -32,6 +32,7 @@ function shortNote(v, max) {
 
 function netReason(cause, aborted) {
   const c = String(cause).toUpperCase();
+  if (c.indexOf('HEADERS_OVERFLOW') !== -1) return 'response headers too large for the checker';
   if (aborted || c.indexOf('CONNECT_TIMEOUT') !== -1 || c.indexOf('TIMEOUT') !== -1) return 'timeout (' + TIMEOUT_MS / 1000 + 's)';
   if (c.indexOf('ENOTFOUND') !== -1 || c.indexOf('EAI_AGAIN') !== -1 || c.indexOf('DNS') !== -1) return 'DNS does not resolve';
   if (c.indexOf('ECONNREFUSED') !== -1) return 'connection refused';
@@ -65,7 +66,11 @@ async function probeOnce(url) {
       clearTimeout(timer);
       const aborted = e && (e.name === 'AbortError' || e.code === 'ABORT_ERR');
       const cause = (e && e.cause && (e.cause.code || e.cause.message)) || (e && e.message) || 'error';
-      return { s: 'dead', kind: 'network', note: netReason(cause, aborted), hops: chain.length, chain: chain };
+      const note = netReason(cause, aborted);
+      // A limit of our own HTTP client is not a dead site: gemini.google.com sends
+      // headers larger than undici accepts and answers a browser perfectly.
+      const ours = note.indexOf('too large for the checker') !== -1;
+      return { s: ours ? 'blocked' : 'dead', kind: ours ? 'checker-limit' : 'network', note: note, hops: chain.length, chain: chain };
     }
     clearTimeout(timer);
 
