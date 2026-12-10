@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10T13:44:03.511Z",
+  "checkedAt": "2026-12-10T14:09:50.167Z",
   "total": 107,
   "up": 100,
   "down": 0,
@@ -8,7 +8,7 @@
   "unreachable": 0,
   "redirect": 0,
   "unverified": 7,
-  "durationMs": 2234,
+  "durationMs": 2667,
   "results": {
     "https://www.adobe.com/express/feature/image/remove-background": {
       "s": "ok",
@@ -172,9 +172,9 @@
       "final": null
     },
     "https://www.perplexity.ai/": {
-      "s": "blocked",
-      "code": 403,
-      "note": "bot check (403)",
+      "s": "ok",
+      "code": 200,
+      "note": "",
       "hops": 0,
       "final": null
     },
@@ -270,9 +270,9 @@
       "final": null
     },
     "https://codepen.io/": {
-      "s": "ok",
-      "code": 200,
-      "note": "",
+      "s": "blocked",
+      "code": 403,
+      "note": "bot check (403)",
       "hops": 0,
       "final": null
     },
@@ -494,9 +494,9 @@
       "final": null
     },
     "https://www.canva.com/create/youtube-thumbnails/": {
-      "s": "blocked",
-      "code": 403,
-      "note": "bot check (403)",
+      "s": "ok",
+      "code": 200,
+      "note": "",
       "hops": 0,
       "final": null
     },
@@ -571,9 +571,9 @@
       "final": "https://unsplash.com/.within.website?redir=%2F"
     },
     "https://www.pexels.com/": {
-      "s": "ok",
-      "code": 200,
-      "note": "",
+      "s": "blocked",
+      "code": 403,
+      "note": "bot check (403)",
       "hops": 0,
       "final": null
     },
@@ -673,7 +673,7 @@
       "code": 200,
       "note": "redirected 1x",
       "hops": 1,
-      "final": "https://acrobat.adobe.com/tools/jpg-to-pdf"
+      "final": "https://acrobat.adobe.com/tools/jpg-to-pdf?cmpn=mobile-search&ef_id=Cj0KCQiAxonKBhC1ARIsAIHq_ltFDClMueiot8ph6ZPdVUfxp8PtR6ybopWgnhk_kay10YgoF5ZYtFkaAl5mEALw_wcB:G:s&gad_campaignid=12980393499&gad_source=1&gbraid=0AAAAADsP8ZS5457BRbkCm-FS9G5ldn1ap&gclid=Cj0KCQiAxonKBhC1ARIsAIHq_ltFDClMueiot8ph6ZPdVUfxp8PtR6ybopWgnhk_kay10YgoF5ZYtFkaAl5mEALw_wcB&mv=search&mv2=paidsearch&s_kwcid=AL!3085!3!519705084866!e!!g!!picture%20to%20pdf!12980393499!122641007420&sdid=HVQ7WXVK"
     },
     "https://www.ilovepdf.com/pdf_to_jpg": {
       "s": "ok",
