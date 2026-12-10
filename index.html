@@ -315,6 +315,7 @@
   }
   .badge.bad{color:#ffd7d7;border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.10)}
   .badge.bad i{background:#ff6b6b;box-shadow:0 0 0 4px rgba(255,107,107,.15)}
+  .tag.good{color:var(--free);border-color:var(--freebd);background:var(--freebg)}
   .suggest{padding:44px 0 8px}
   .suggest h2{font-size:19px;margin:0 0 6px}
   .suggest .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px;line-height:1.7}
@@ -958,6 +959,7 @@
       stStale:function(d){return "آخر فحص كان من "+d+" يوم، الفحص التلقائي ممكن يكون واقف.";},
       stSummary:function(up,total,down,unv,d){return "آخر فحص تلقائي "+d+": "+up+" رابط شغال من "+total+(down?", "+down+" مش شغال":"")+(unv?", "+unv+" مش قادرين نتأكد منهم":"")+".";},
       badgeDown:function(n){return n+(n===1?" رابط مش شغال، محتاج تبديل":n<11?" روابط مش شغالة، محتاجة تبديل":" رابط مش شغال، محتاجين تبديل");},
+      stOk:"متأكدين منها في متصفح",
       formTitle:"عندك أداة تنصح بها؟",
       formBody:"اكتب اسم الأداة ورابطها، وهنراجعها قبل ما تتحط على الصفحة.",
       formName:"اسم الأداة",
@@ -992,6 +994,7 @@
       stStale:function(d){return "Last check was "+d+" days ago, so the automatic check may have stopped.";},
       stSummary:function(up,total,down,unv,d){return "Last automatic check "+d+": "+up+" of "+total+" links working"+(down?", "+down+" down":"")+(unv?", "+unv+" couldn't be verified":"")+".";},
       badgeDown:function(n){return n+(n===1?" link is down and needs replacing":" links are down and need replacing");},
+      stOk:"checked in a browser",
       formTitle:"Got a tool worth adding?",
       formBody:"Send the name and the link. It gets checked before it goes on the page.",
       formName:"Tool name",
@@ -1025,8 +1028,11 @@
     if(!st) return "";
     if(st.s==="dead"||st.s==="timeout"||st.s==="unreachable"||st.s==="redirect")
       return '<span class="tag bad" title="'+esc(st.note||"")+'">'+I18N[lang].stDown+'</span>';
-    if(st.s==="blocked")
+    if(st.s==="blocked"){
+      var v=VERIFIED[url];
+      if(v) return '<span class="tag good" title="'+esc(v.note||"")+'">'+I18N[lang].stOk+'</span>';
       return '<span class="tag warn" title="'+esc(st.note||"")+'">'+I18N[lang].stUnverified+'</span>';
+    }
     return "";
   }
   function fmtDate(iso){
@@ -1041,7 +1047,10 @@
     if(STATUS && STATUS.checkedAt){
       statEl.textContent=fmtDate(STATUS.checkedAt);
       statEl.removeAttribute("data-i18n");
-      footEl.textContent=I18N[lang].stSummary(STATUS.up,STATUS.total,STATUS.down,STATUS.unverified,fmtDate(STATUS.checkedAt));
+      var vc=0;
+      if(STATUS.results) Object.keys(STATUS.results).forEach(function(u){ if(VERIFIED[u] && STATUS.results[u].s==="blocked") vc++; });
+      var upN=STATUS.up+vc, unvN=Math.max(0,STATUS.unverified-vc);
+      footEl.textContent=I18N[lang].stSummary(upN,STATUS.total,STATUS.down,unvN,fmtDate(STATUS.checkedAt));
       footEl.removeAttribute("data-i18n");
       var bd=document.querySelector(".badge"), bspan=bd?bd.querySelector("span"):null;
       if(bd && bspan){
@@ -1059,6 +1068,16 @@
       statEl.textContent=I18N[lang].stat4v;
     }
   }
+  var VERIFIED={};
+  function loadVerified(){
+    try{
+      fetch("https://raw.githubusercontent.com/Mohamed-Elbana456/toolbox-directory/main/verified.json",{cache:"no-store"})
+        .then(function(r){ return r.ok ? r.json() : null; })
+        .then(function(j){ if(j && j.urls) VERIFIED=j.urls; applyStatus(); render(); })
+        .catch(function(){});
+    }catch(e){}
+  }
+
   var STATUS_SOURCES=[
     "https://raw.githubusercontent.com/Mohamed-Elbana456/toolbox-directory/main/status.json",
     "status.json"
@@ -1073,7 +1092,7 @@
         return r.json();
       }).then(function(j){
         if(!j || !j.results) throw new Error("bad status file");
-        STATUS=j; applyStatus(); render();
+        STATUS=j; loadVerified(); applyStatus(); render();
       }).catch(function(){ next(); });
     }
     next();
