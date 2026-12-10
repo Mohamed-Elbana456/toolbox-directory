@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-10T13:43:12.172Z",
-  "total": 106,
-  "up": 99,
+  "checkedAt": "2026-12-10T13:44:03.511Z",
+  "total": 107,
+  "up": 100,
   "down": 0,
   "blocked": 7,
   "timeout": 0,
@@ -172,9 +172,9 @@
       "final": null
     },
     "https://www.perplexity.ai/": {
-      "s": "ok",
-      "code": 200,
-      "note": "",
+      "s": "blocked",
+      "code": 403,
+      "note": "bot check (403)",
       "hops": 0,
       "final": null
     },
@@ -571,9 +571,9 @@
       "final": "https://unsplash.com/.within.website?redir=%2F"
     },
     "https://www.pexels.com/": {
-      "s": "blocked",
-      "code": 403,
-      "note": "bot check (403)",
+      "s": "ok",
+      "code": 200,
+      "note": "",
       "hops": 0,
       "final": null
     },
@@ -673,7 +673,7 @@
       "code": 200,
       "note": "redirected 1x",
       "hops": 1,
-      "final": "https://acrobat.adobe.com/tools/jpg-to-pdf?sdid=K42KVPJ7&mv=search&mv2=paidsearch&ef_id=EAIaIQobChMIzp2ysPbImAMV5IDCCB1cAhXoEAAYASAAEgLAPvD_BwE:G:s&s_kwcid=AL!3085!3!594839940227!e!!g!!convert%20image%20to%20pdf!15515102576!130581570693&cmpn=mobile-search&gad_source=1&gad_campaignid=15515102576&gbraid=0AAAAADsP8ZSoGqQe9aA8vdmJVBfOaIemf&gclid=EAIaIQobChMIzp2ysPbImAMV5IDCCB1cAhXoEAAYASAAEgLAPvD_BwE"
+      "final": "https://acrobat.adobe.com/tools/jpg-to-pdf"
     },
     "https://www.ilovepdf.com/pdf_to_jpg": {
       "s": "ok",
@@ -702,6 +702,13 @@
       "note": "refused automated check (403)",
       "hops": 0,
       "final": null
+    },
+    "https://1password.com/password-generator/": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 1x",
+      "hops": 1,
+      "final": "https://1password.com/password-generator"
     },
     "https://www.security.org/how-secure-is-my-password/": {
       "s": "ok",
