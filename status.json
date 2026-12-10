@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-12-10T13:42:33.675Z",
-  "total": 107,
-  "up": 98,
-  "down": 3,
-  "blocked": 6,
+  "checkedAt": "2026-12-10T13:43:12.172Z",
+  "total": 106,
+  "up": 99,
+  "down": 0,
+  "blocked": 7,
   "timeout": 0,
   "unreachable": 0,
   "redirect": 0,
-  "unverified": 6,
-  "durationMs": 22691,
+  "unverified": 7,
+  "durationMs": 2234,
   "results": {
     "https://www.adobe.com/express/feature/image/remove-background": {
       "s": "ok",
@@ -270,9 +270,9 @@
       "final": null
     },
     "https://codepen.io/": {
-      "s": "blocked",
-      "code": 403,
-      "note": "bot check (403)",
+      "s": "ok",
+      "code": 200,
+      "note": "",
       "hops": 0,
       "final": null
     },
@@ -571,16 +571,16 @@
       "final": "https://unsplash.com/.within.website?redir=%2F"
     },
     "https://www.pexels.com/": {
-      "s": "ok",
-      "code": 200,
-      "note": "",
+      "s": "blocked",
+      "code": 403,
+      "note": "bot check (403)",
       "hops": 0,
       "final": null
     },
     "https://pixabay.com/": {
-      "s": "ok",
-      "code": 200,
-      "note": "",
+      "s": "blocked",
+      "code": 403,
+      "note": "bot check (403)",
       "hops": 0,
       "final": null
     },
@@ -633,12 +633,12 @@
       "hops": 1,
       "final": "https://yt5s.io/en2/home"
     },
-    "https://snapinsta.app/": {
-      "s": "dead",
-      "code": null,
-      "note": "DNS does not resolve (retried)",
-      "hops": 0,
-      "final": null
+    "https://instasupersave.com/": {
+      "s": "ok",
+      "code": 200,
+      "note": "redirected 1x",
+      "hops": 1,
+      "final": "https://instasupersave.com/en1/"
     },
     "https://www.4kdownload.com/products/videodownloader": {
       "s": "ok",
@@ -673,7 +673,7 @@
       "code": 200,
       "note": "redirected 1x",
       "hops": 1,
-      "final": "https://acrobat.adobe.com/tools/jpg-to-pdf"
+      "final": "https://acrobat.adobe.com/tools/jpg-to-pdf?sdid=K42KVPJ7&mv=search&mv2=paidsearch&ef_id=EAIaIQobChMIzp2ysPbImAMV5IDCCB1cAhXoEAAYASAAEgLAPvD_BwE:G:s&s_kwcid=AL!3085!3!594839940227!e!!g!!convert%20image%20to%20pdf!15515102576!130581570693&cmpn=mobile-search&gad_source=1&gad_campaignid=15515102576&gbraid=0AAAAADsP8ZSoGqQe9aA8vdmJVBfOaIemf&gclid=EAIaIQobChMIzp2ysPbImAMV5IDCCB1cAhXoEAAYASAAEgLAPvD_BwE"
     },
     "https://www.ilovepdf.com/pdf_to_jpg": {
       "s": "ok",
@@ -703,17 +703,10 @@
       "hops": 0,
       "final": null
     },
-    "https://passwordsgenerator.net/": {
-      "s": "dead",
-      "code": null,
-      "note": "DNS does not resolve (retried)",
-      "hops": 0,
-      "final": null
-    },
-    "https://www.passwordmonster.com/": {
-      "s": "dead",
-      "code": null,
-      "note": "HTTP/2 stream error (retried)",
+    "https://www.security.org/how-secure-is-my-password/": {
+      "s": "ok",
+      "code": 200,
+      "note": "",
       "hops": 0,
       "final": null
     },
