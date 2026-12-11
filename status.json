@@ -1,14 +1,14 @@
 {
-  "checkedAt": "2026-12-10T14:09:50.167Z",
+  "checkedAt": "2026-12-11T03:22:35.097Z",
   "total": 107,
-  "up": 100,
+  "up": 99,
   "down": 0,
-  "blocked": 7,
+  "blocked": 8,
   "timeout": 0,
   "unreachable": 0,
   "redirect": 0,
-  "unverified": 7,
-  "durationMs": 2667,
+  "unverified": 8,
+  "durationMs": 4350,
   "results": {
     "https://www.adobe.com/express/feature/image/remove-background": {
       "s": "ok",
@@ -161,8 +161,8 @@
       "s": "blocked",
       "code": 403,
       "note": "bot check (403)",
-      "hops": 1,
-      "final": "https://claude.ai/login"
+      "hops": 0,
+      "final": null
     },
     "https://gemini.google.com/": {
       "s": "ok",
@@ -172,9 +172,9 @@
       "final": null
     },
     "https://www.perplexity.ai/": {
-      "s": "ok",
-      "code": 200,
-      "note": "",
+      "s": "blocked",
+      "code": 403,
+      "note": "bot check (403)",
       "hops": 0,
       "final": null
     },
@@ -673,7 +673,7 @@
       "code": 200,
       "note": "redirected 1x",
       "hops": 1,
-      "final": "https://acrobat.adobe.com/tools/jpg-to-pdf?cmpn=mobile-search&ef_id=Cj0KCQiAxonKBhC1ARIsAIHq_ltFDClMueiot8ph6ZPdVUfxp8PtR6ybopWgnhk_kay10YgoF5ZYtFkaAl5mEALw_wcB:G:s&gad_campaignid=12980393499&gad_source=1&gbraid=0AAAAADsP8ZS5457BRbkCm-FS9G5ldn1ap&gclid=Cj0KCQiAxonKBhC1ARIsAIHq_ltFDClMueiot8ph6ZPdVUfxp8PtR6ybopWgnhk_kay10YgoF5ZYtFkaAl5mEALw_wcB&mv=search&mv2=paidsearch&s_kwcid=AL!3085!3!519705084866!e!!g!!picture%20to%20pdf!12980393499!122641007420&sdid=HVQ7WXVK"
+      "final": "https://acrobat.adobe.com/tools/jpg-to-pdf"
     },
     "https://www.ilovepdf.com/pdf_to_jpg": {
       "s": "ok",
